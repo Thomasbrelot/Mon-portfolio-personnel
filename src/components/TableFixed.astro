@@ -1,0 +1,127 @@
+---
+export interface DeskItemProps {
+  photos: { src: string; alt: string; position: string; rotation: string }[];
+  clock: { visible: boolean };
+  lamp: { visible: boolean };
+  object: { visible: boolean };
+}
+
+const deskItemData: DeskItemProps = {
+  photos: [
+    {
+      src: "/img/PhotodeMoi.webp",
+      alt: "photos de thomas brelot développeur web freelance devant une fenêtre",
+      position: "absolute -top-24 left-4 w-24 h-28",
+      rotation: "-rotate-3 hover:rotate-0",
+    },
+    {
+      src: "/img/accueilAnime.webp",
+      alt: "photos de thomas brelot fais en un dessin animé",
+      position: "absolute -top-16 left-32 w-24 h-20",
+      rotation: "rotate-2 hover:rotate-0",
+    },
+  ],
+  clock: { visible: true },
+  lamp: { visible: true },
+  object: { visible: true },
+};
+---
+
+<div class="fixed bottom-0 inset-x-0 flex flex-col">
+  {/* Plateau du bureau */}
+  <div class="relative w-full h-8 bg-linear-to-b from-[#efce9f] to-[#efd3ad]">
+    {/* PHOTOS */}
+    {
+      deskItemData.photos.map((photo) => (
+        <div
+          class={`absolute bg-white border border-black/10 rounded-lg p-1 shadow-lg transform transition-transform duration-300 ${photo.position} ${photo.rotation}`}
+        >
+          <div class="w-full h-full bg-linear-to-br from-blue-200 to-blue-400 rounded overflow-hidden">
+            <img src={photo.src} alt={photo.alt} class="w-full" />
+          </div>
+        </div>
+      ))
+    }
+
+    {/* HORLOGE */}
+    {
+      deskItemData.clock.visible && (
+        <div class="absolute -top-14 left-64 w-20 h-20 bg-white rounded-full border-4 border-gray-300 flex items-center justify-center max-sm:hidden">
+          {/* Cercle principal */}
+          <div class="w-20 h-20 rounded-full relative flex items-center justify-center">
+            {/* Aiguille des heures */}
+            <div
+              class="absolute w-0.5 h-5 bg-gray-800 origin-bottom"
+              style="transform: rotate(135deg);"
+            />
+
+            {/* Aiguille des minutes */}
+            <div
+              class="absolute w-0.5 h-8 bg-gray-800 origin-bottom"
+              style="transform: rotate(0deg);"
+            />
+
+            {/* Repères 12, 3, 6, 9 */}
+            <div class="absolute top-1 text-xs font-bold">12</div>
+            <div class="absolute bottom-1 text-xs font-bold">6</div>
+            <div class="absolute right-1 text-xs font-bold">3</div>
+            <div class="absolute left-1 text-xs font-bold">9</div>
+          </div>
+        </div>
+      )
+    }
+
+    {/* ENCEINTE STYLE JBL XTREME 2 */}
+    {
+      deskItemData.lamp.visible && (
+        <div id="speaker" class="absolute -top-12 right-18 max-sm:hidden">
+          {/* Corps de l’enceinte */}
+          <div class="relative w-40 h-18 bg-gray-800 rounded-full shadow-xl flex items-center justify-center">
+            {/* Grille centrale */}
+            <div class="absolute inset-2 bg-gray-700 rounded-full flex items-center justify-center gap-4">
+              {/* Woofer gauche */}
+              <div class="woofer w-10 h-10 rounded-full bg-gray-600 border-2 border-gray-500 flex items-center justify-center mr-5">
+                <div class="w-4 h-4 bg-gray-800 rounded-full" />
+              </div>
+
+              {/* Woofer droit */}
+              <div class="woofer w-10 h-10 rounded-full bg-gray-600 border-2 border-gray-500 flex items-center justify-center">
+                <div class="w-4 h-4 bg-gray-800 rounded-full" />
+              </div>
+            </div>
+
+            {/* Logo */}
+            <div class="absolute text-xs font-bold text-white tracking-widest">
+              JBL
+            </div>
+
+            {/* Poignées */}
+            <div class="absolute -left-1 w-4 h-6 bg-gray-700 rounded-full shadow-md" />
+            <div class="absolute -right-1 w-4 h-6 bg-gray-700 rounded-full shadow-md" />
+          </div>
+        </div>
+      )
+    }
+    {/* LUNETTES ANTI-LUMIERE BLEUE */}
+    {
+      deskItemData.object.visible && (
+        <div class="absolute top-2 right-70 transition-transform duration-300">
+          <div class="flex items-center">
+            {/* Verre gauche */}
+            <div class="w-6 h-4 border-2 border-gray-800 rounded-full bg-yellow-200 opacity-50" />
+            <div class="w-2 h-0.5 bg-gray-800" />
+            {/* Verre droit */}
+            <div class="w-6 h-4 border-2 border-gray-800 rounded-full bg-yellow-200 opacity-50" />
+          </div>
+          {/* Branche et détails */}
+          <div class="absolute left-0 top-1 w-8 h-0.5 bg-gray-800 -rotate-12" />
+          <div class="absolute right-0 top-1 w-8 h-0.5 bg-gray-800 rotate-12" />
+        </div>
+      )
+    }
+  </div>
+
+  {/* FACE AVANT DU BUREAU */}
+  <div class="relative w-full h-6 bg-linear-to-t from-[#e0ab68] to-[#e9bb7f]">
+  </div>
+</div>

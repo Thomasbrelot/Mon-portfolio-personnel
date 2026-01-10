@@ -1,0 +1,81 @@
+---
+import ReviewCard from "./ReviewCard.astro";
+
+export interface ReviewItem {
+  name: string;
+  role: string;
+  imageSrc: string;
+  review: string;
+  rating: number;
+}
+
+export interface ReviewsSectionProps {
+  reviews: ReviewItem[];
+}
+
+const reviewsData: ReviewsSectionProps = {
+  reviews: [
+    {
+      name: "Trésor d'aluna",
+      role: "Entrepreneur",
+      imageSrc: "/img/logoTresordaluna.webp",
+      review: `Thomas crée des sites modernes, fiables et faciles à utiliser, avec un travail efficace et soigné. Collaborer avec lui est toujours agréable et enrichissant grâce à ses idées innovantes.`,
+      rating: 5,
+    },
+    {
+      name: "M.tabarrin",
+      role: "Développeur Web full stack",
+      imageSrc: "/img/logoMtabarrin.webp",
+      review:
+        "Thomas a travaillé sur des projets simples comme complexes. Sa persévérance a permis une remise en ligne rapide et sans bug, et il a fait preuve d’une grande réactivité dans la communication. ",
+      rating: 5,
+    },
+    {
+      name: "Le-Gallus",
+      role: "Location de gîtes",
+      imageSrc: "/img/logoLegallus.webp",
+      review:
+        "Thomas à mis à jour notre site en corrigeant les photos, ajoutant le multilingue et en améliorant des points. Sa réactivité et son professionnalisme ont rendu la mise en ligne fluide et sans bug.",
+      rating: 5,
+    },
+    {
+      name: "Sia",
+      role: "Location de gîtes",
+      imageSrc: "/img/female5.jpg",
+      review:
+        "Ces conseils sur la structure de mon site ont clarifié et optimisé ma présence en ligne. Cela a rendu mon site plus professionnel et efficace, un grand merci à Thomas qui a su être précis et bienveillant !",
+      rating: 5,
+    },
+  ],
+};
+---
+
+<section id="reviews" class="relative py-8 bg-dots-sm border-y border-black/10">
+  <div class="relative">
+    <div class="relative overflow-hidden">
+      <div class="relative w-full h-64">
+        <div class="absolute inset-0 flex items-center">
+          <div class="reviews-marquee" id="reviewsMarquee">
+            <div class="flex gap-x-4 md:gap-x-6 px-2 md:px-3">
+              {
+                reviewsData.reviews.map((review) => (
+                  <ReviewCard review={review} />
+                ))
+              }
+            </div>
+            <div class="flex gap-x-4 md:gap-x-6 px-2 md:px-3">
+              {
+                reviewsData.reviews.map((review) => (
+                  <ReviewCard review={review} />
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JavaScript -->
+<script src="../scripts/reviewsMarquee.js"></script>

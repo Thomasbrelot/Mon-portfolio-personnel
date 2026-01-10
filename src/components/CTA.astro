@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  ctaText: string;
+  ctaLink: string;
+}
+
+const { title, description, ctaText, ctaLink } = Astro.props;
+---
+
+<section id="cta" class="relative bg-dots bg-black/80 py-16 md:py-20">
+  <div class="lg:max-w-7xl mx-auto px-6 relative text-center">
+    <h2 class="text-3xl md:text-4xl font-semibold text-white mb-3">{title}</h2>
+    <p class="text-lg text-gray-200 max-w-2xl mx-auto mb-12">{description}</p>
+    <a
+      href={ctaLink}
+      class="nav-link bg-secondary shadow-sm text-white px-8 py-4 rounded-full font-semibold hover:bg-purple-400 transition-all transform"
+    >
+      {ctaText}
+    </a>
+  </div>
+</section>

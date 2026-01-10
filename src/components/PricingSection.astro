@@ -1,0 +1,100 @@
+---
+import PricingCard from "./PricingCard.astro";
+
+interface PricingPlan {
+  title: string;
+  price: string;
+  period: string;
+  description: string;
+  features: string[];
+  icon: string;
+  ctaText: string;
+  ctaLink: string;
+}
+
+interface Props {
+  plans?: PricingPlan[];
+}
+
+const {
+  plans = [
+    {
+      title: "Site Simple",
+      price: "À partir de 350€", // 10h de dev à 35€/h par exemple
+      period: "par projet",
+      description:
+        "Pour les petites entreprises ou projets personnels : site vitrine simple, responsive et fonctionnel.",
+      features: [
+        "Site jusqu’à 5 pages",
+        "Design responsive",
+        "Intégration de contenu fourni",
+        "Optimisation basique SEO",
+        "1 série de corrections",
+      ],
+      icon: "M5 13l4 4L19 7",
+      ctaText: "Me contacter",
+      ctaLink: "/contact",
+    },
+    {
+      title: "Site Pro",
+      price: "À partir de 700€", // ~20h à 35€/h
+      period: "par projet",
+      description:
+        "Pour les entreprises cherchant un site web complet et optimisé avec fonctionnalités avancées.",
+      features: [
+        "Site jusqu’à 10 pages",
+        "Design responsive et moderne",
+        "Formulaire de contact / newsletter",
+        "Optimisation SEO avancée",
+        "Intégration multilingue possible",
+        "2 séries de corrections",
+      ],
+      icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+      ctaText: "Me contacter",
+      ctaLink: "/contact",
+    },
+    {
+      title: "Site Premium",
+      price: "Sur devis", // Projets complexes > 20h
+      period: "par projet",
+      description:
+        "Solution complète pour projets complexes ou sur mesure, incluant maintenance et optimisation avancée.",
+      features: [
+        "Site sur mesure illimité en pages",
+        "Design personnalisé et responsive",
+        "Fonctionnalités avancées (e-commerce, réservation, API...)",
+        "Optimisation SEO complète",
+        "Maintenance et support 1 mois inclus",
+        "Révisions illimitées",
+      ],
+      icon: "M13 10V3L4 14h7v7l9-11h-7z",
+      ctaText: "Me contacter",
+      ctaLink: "/contact",
+    },
+  ],
+} = Astro.props;
+---
+
+<section
+  id="pricing"
+  class="relative bg-gray-100 border-b border-black/10 py-16 md:py-20 overflow-hidden"
+>
+  <div class="lg:max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        plans.map((plan) => (
+          <PricingCard
+            title={plan.title}
+            price={plan.price}
+            period={plan.period}
+            description={plan.description}
+            features={plan.features}
+            icon={plan.icon}
+            ctaText={plan.ctaText}
+            ctaLink={plan.ctaLink}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+---
+import FaqItem from "./FaqItem.astro";
+
+interface Faq {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  faqs?: Faq[];
+}
+
+const {
+  title = "Questions fréquentes",
+  description = "Vous avez des questions sur mes services de développement web ? Retrouvez les réponses aux questions les plus courantes ci-dessous.",
+  faqs = [
+    {
+      question: "Quels types de sites web réalisez-vous ?",
+      answer:
+        "Je crée des sites vitrines, des sites multilingues, des sites e-commerce et des plateformes sur mesure selon vos besoins. Chaque projet est optimisé pour la performance et le responsive design.",
+    },
+    {
+      question: "Quel est le délai moyen pour un projet web ?",
+      answer:
+        "Le délai dépend de la complexité du projet. Un site simple prend généralement 1 à 2 semaines, tandis qu’un site plus complet ou multilingue peut nécessiter 3 à 5 semaines. Nous discutons toujours du planning avant de commencer.",
+    },
+    {
+      question: "Puis-je demander des modifications après livraison ?",
+      answer:
+        "Oui ! Je propose des corrections et ajustements après la mise en ligne. Pour les sites simples, une série de corrections est incluse, et pour les projets plus complexes, des révisions supplémentaires peuvent être planifiées.",
+    },
+    {
+      question: "Livrez-vous les sites clé en main ?",
+      answer:
+        "Oui, chaque site est livré prêt à être mis en ligne, avec toutes les pages, contenus et fonctionnalités intégrés. Je m’assure également que les images, liens et chemins fonctionnent correctement.",
+    },
+    {
+      question: "Comment puis-je démarrer un projet avec vous ?",
+      answer: `Il suffit de me contacter via le <a href="/contact" class="text-lime-400 hover:text-lime-600 transition-colors">formulaire de contact</a> ou par email à <a href="mailto:brelotthomas@gmail.com" class="text-lime-400 hover:text-lime-600 transition-colors">brelotthomas@gmail.com</a>. Nous discuterons de vos besoins et établirons un planning pour démarrer le projet !`,
+    },
+    {
+      question: "Offrez-vous un support après la livraison ?",
+      answer:
+        "Oui, je propose un support pour les mises à jour, la maintenance ou les évolutions futures du site. Contactez-moi pour établir un plan adapté à vos besoins.",
+    },
+  ],
+} = Astro.props;
+---
+
+<section id="faq" class="relative bg-dots-sm py-16 md:py-20 overflow-hidden">
+  <div class="lg:max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-semibold text-black mb-2">
+        {title}
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto mt-3">{description}</p>
+    </div>
+    <div class="max-w-4xl lg:px-10 mx-auto space-y-4">
+      {
+        faqs.map((faq) => (
+          <FaqItem question={faq.question} answer={faq.answer} />
+        ))
+      }
+    </div>
+  </div>
+</section>

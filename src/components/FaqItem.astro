@@ -1,0 +1,33 @@
+---
+interface Props {
+  question: string;
+  answer: string;
+}
+
+const { question, answer } = Astro.props;
+const icon = "M19 9l-7 7-7-7";
+---
+
+<details
+  class="rounded-xl bg-white border border-black/10 shadow-sm group overflow-hidden"
+>
+  <summary
+    class="flex items-center justify-between py-4 px-6 cursor-pointer text-gray-800 font-semibold text-lg group-open:text-secondary group-open:bg-gray-100 transition-colors"
+  >
+    {question}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-5 w-5 text-secondary group-open:rotate-180 transition-transform"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d={icon}></path>
+    </svg>
+  </summary>
+  <div class="px-6 pt-4 pb-6 text-gray-600" set:html={answer} />
+</details>

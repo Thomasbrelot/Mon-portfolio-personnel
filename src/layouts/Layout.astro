@@ -1,0 +1,72 @@
+---
+import "@src/styles/style.css";
+
+// Import
+import HeaderSection from "@components/HeaderSection.astro";
+import OffcanvasMenu from "@components/OffcanvasMenu.astro";
+import FooterSection from "@components/FooterSection.astro";
+
+interface Props {
+  title?: string;
+}
+
+// Define the title prop with a default value
+const { title = "Thomas Brelot | Développeur web freelance" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Développeur web freelance, je conçois des sites performants, modernes et optimisés SEO pour attirer vos clients et transformer votre présence en ligne en levier business."
+    />
+    <meta
+      name="keywords"
+      content="développeur web
+      développeur web freelance
+      création site web
+      développement web
+      site internet professionnel
+      WordPress
+      site WordPress
+      développeur WordPress
+      site vitrine
+      site sur mesure
+      front-end
+      HTML CSS JavaScript
+      site rapide
+      optimisation SEO
+      performance web
+      responsive design
+      UX UI design
+      expérience utilisateur
+      site pour entreprise
+      site pour indépendant
+      présence en ligne
+      visibilité web
+      conversion client
+      développeur web France
+      développeur web freelance France
+      création site web France
+      développeur web manche
+      "
+    />
+    <title>{title}</title>
+    <link rel="icon" href="/img/logoThomas.png" type="image/x-icon" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-200 font-sans">
+    <HeaderSection />
+    <OffcanvasMenu />
+    <main>
+      <slot />
+    </main>
+    <FooterSection />
+  </body>
+</html>

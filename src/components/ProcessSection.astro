@@ -1,0 +1,88 @@
+---
+interface ProcessStep {
+  step: string;
+  title: string;
+  description: string;
+  icon: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  steps?: ProcessStep[];
+}
+
+const {
+  title = "Processus de développement",
+  description = "Mon processus de développement web transparent garantit que votre projet prend vie avec clarté et précision. Voici comment je travaille avec vous.",
+  steps = [
+    {
+      step: "1. Brief",
+      title: "Brief",
+      description:
+        "Je commence par comprendre vos objectifs, votre vision et vos besoins à travers un entretien détaillé, afin de définir clairement la direction de votre futur site web.",
+      icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z",
+    },
+    {
+      step: "2. Maquette",
+      title: "Maquette",
+      description:
+        "Je crée des maquettes et wireframes pour visualiser la structure, le design et l’expérience utilisateur avant de passer au développement.",
+      icon: "M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z",
+    },
+    {
+      step: "3. Développement",
+      title: "Développement",
+      description:
+        "J’utilise des technologies modernes (HTML, CSS, JavaScript, frameworks) pour transformer les maquettes en site web fonctionnel, en intégrant vos retours à chaque étape.",
+      icon: "M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+    },
+    {
+      step: "4. Livraison",
+      title: "Livraison",
+      description:
+        "Le site final est livré clé en main, prêt à être mis en ligne, avec assistance et support si nécessaire pour garantir son bon fonctionnement.",
+      icon: "M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4",
+    },
+  ],
+} = Astro.props;
+---
+
+<section id="process" class="relative bg-white py-16 md:py-20 overflow-hidden">
+  <div class="lg:max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-semibold text-black">{title}</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto mt-3">{description}</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {
+        steps.map((step) => (
+          <div class=" group rounded-3xl bg-gray-100 hover:bg-[linear-gradient(150deg,#b89cff,#4b3384)] p-6 border border-black/10 transition-all transform hover:-translate-y-2">
+            <div class="w-12 h-12 mb-4 bg-secondary text-white rounded-full flex items-center justify-center shadow-sm">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d={step.icon}
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-black group-hover:text-white mb-2">
+              {step.step}
+            </h3>
+            <p class="text-gray-600 group-hover:text-white">
+              {step.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

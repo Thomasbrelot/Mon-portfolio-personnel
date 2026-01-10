@@ -1,0 +1,78 @@
+---
+import Layout from "@src/layouts/Layout.astro";
+import HeadingPage from "@components/HeadingPage.astro";
+import AboutMe from "@components/AboutMe.astro";
+import OurValues from "@components/OurValues.astro";
+import CTA from "@components/CTA.astro";
+
+// Data AboutMe
+const aboutMeData = {
+  name: "Thomas Brelot",
+  job: "Développeur Web Freelance",
+  availability: true,
+  description: `Curieux, rigoureux et orienté solutions, je prends plaisir à relever des défis techniques et à collaborer avec d’autres développeurs pour transformer une idée en produit concret. Je maîtrise notamment JavaScript, Vue.js, Node.js et Express/Koa et plein d'autres, tout en continuant à explorer d’autres technologies afin de rester à jour dans un domaine en constante évolution.
+  Je crois profondément en l’importance du travail en équipe, de la communication claire et de l’organisation, des qualités que j’ai cultivées dans mes expériences passées et que je mets aujourd’hui au service du développement web.
+  Mon objectif : intégrer une équipe passionnée afin de contribuer à des projets innovants, relever de nouveaux défis et continuer à développer mes compétences jour après jour.`,
+  tools: [
+    { name: "HTML, CSS, JavaScript", proficiency: 90 },
+    { name: "VueJs, Svelte/Sveltekit, astro, React", proficiency: 75 },
+    { name: "Tailwind, boostrap, quasar", proficiency: 80 },
+    { name: "NodeJs, ExpressJs, KoaJs", proficiency: 75 },
+    { name: "MongoDB, postgreSQL", proficiency: 70 },
+    { name: "Git / GitHub", proficiency: 80 },
+    { name: "Postman", proficiency: 50 },
+    { name: "Figma", proficiency: 70 },
+  ],
+  profileImage: "/img/PhotodeMoi.webp",
+  screenImage: "/img/swiftuiAbout.webp",
+};
+
+// Data OurValues
+const valuesData = [
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>`,
+    title: "Créativité",
+    description:
+      "Je repousse les limites pour créer des sites web innovants qui se démarquent et inspirent les utilisateurs.",
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>`,
+    title: "Collaboration",
+    description:
+      "Je travaille main dans la main avec mes clients pour donner vie à leurs projets web et transformer leurs idées en sites fonctionnels et sur-mesure.",
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>`,
+    title: "Excellence",
+    description:
+      "Je vise la perfection dans chaque ligne de code et chaque interface, livrant des sites web de haute qualité à chaque projet.",
+  },
+];
+---
+
+<Layout title={`${aboutMeData.name} - À mon propos`}>
+  <HeadingPage
+    title={aboutMeData.name}
+    description="Développer des sites web performants et innovants, grâce à un développement moderne et des technologies de pointe."
+  />
+  <AboutMe
+    name={aboutMeData.name}
+    job={aboutMeData.job}
+    availability={aboutMeData.availability}
+    description={aboutMeData.description}
+    tools={aboutMeData.tools}
+    profileImage={aboutMeData.profileImage}
+    screenImage={aboutMeData.screenImage}
+  />
+  <OurValues
+    title="Mes valeurs"
+    description="Les principes qui guident chaque site que je développes, garantissant des expériences web exceptionnelles pour mes clients."
+    values={valuesData}
+  />
+  <CTA
+    title="Prêt à travailler ensemble ?"
+    description="Collaborons pour donner vie à votre projet web. Contactez moi dès aujourd’hui pour démarrer votre prochain site !"
+    ctaText="Entrons en contact"
+    ctaLink="/contact"
+  />
+</Layout>
