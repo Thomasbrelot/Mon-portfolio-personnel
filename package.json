@@ -1,12 +1,13 @@
 {
-  "name": "ThomasBrelot-Portfolio",
+  "name": "thomasbrelot",
   "type": "module",
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm install && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy": "npm run build && git push gandi master && ssh bc700cd4-8ea3-11f0-aa18-00163eada87b@git.sd6.gpaas.net deploy default.git main"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.4",
