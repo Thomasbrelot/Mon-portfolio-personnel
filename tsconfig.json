@@ -1,5 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
+  // node_modules/astro/tsconfigs/strict.json
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
