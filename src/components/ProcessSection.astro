@@ -17,28 +17,28 @@ const {
   description = "Mon processus de développement web transparent garantit que votre projet prend vie avec clarté et précision. Voici comment je travaille avec vous.",
   steps = [
     {
-      step: "1. Brief",
+      step: "01",
       title: "Brief",
       description:
         "Je commence par comprendre vos objectifs, votre vision et vos besoins à travers un entretien détaillé, afin de définir clairement la direction de votre futur site web.",
       icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z",
     },
     {
-      step: "2. Maquette",
+      step: "02",
       title: "Maquette",
       description:
-        "Je crée des maquettes et wireframes pour visualiser la structure, le design et l’expérience utilisateur avant de passer au développement.",
+        "Je crée des maquettes et wireframes pour visualiser la structure, le design et l'expérience utilisateur avant de passer au développement.",
       icon: "M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z",
     },
     {
-      step: "3. Développement",
+      step: "03",
       title: "Développement",
       description:
-        "J’utilise des technologies modernes (HTML, CSS, JavaScript, frameworks) pour transformer les maquettes en site web fonctionnel, en intégrant vos retours à chaque étape.",
+        "J'utilise des technologies modernes pour transformer les maquettes en site web fonctionnel, en intégrant vos retours à chaque étape.",
       icon: "M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
     },
     {
-      step: "4. Livraison",
+      step: "04",
       title: "Livraison",
       description:
         "Le site final est livré clé en main, prêt à être mis en ligne, avec assistance et support si nécessaire pour garantir son bon fonctionnement.",
@@ -48,41 +48,66 @@ const {
 } = Astro.props;
 ---
 
-<section id="process" class="relative bg-white py-16 md:py-20 overflow-hidden">
-  <div class="lg:max-w-7xl mx-auto px-6">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-semibold text-black">{title}</h2>
-      <p class="text-lg text-gray-600 max-w-2xl mx-auto mt-3">{description}</p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      {
-        steps.map((step) => (
-          <div class=" group rounded-3xl bg-gray-100 hover:bg-[linear-gradient(150deg,#b89cff,#4b3384)] p-6 border border-black/10 transition-all transform hover:-translate-y-2">
-            <div class="w-12 h-12 mb-4 bg-secondary text-white rounded-full flex items-center justify-center shadow-sm">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d={step.icon}
-                />
-              </svg>
+<section id="process" class="relative bg-white border-b border-black/10 py-16 md:py-24 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 relative">
+    <div class="flex flex-col lg:flex-row gap-8">
+
+      <!-- Titre vertical à gauche -->
+      <div class="hidden lg:flex w-20 items-center justify-start lg:order-1">
+        <h2 class="lg:text-[100px] lg:-translate-x-64 lg:text-gray-400 lg:uppercase transform lg:-rotate-90 whitespace-nowrap font-semibold">
+          Process
+        </h2>
+      </div>
+
+      <!-- Contenu -->
+      <div class="lg:order-2 grow">
+
+        <!-- Header -->
+        <div class="mb-12 border-b border-black/10 pb-8">
+          <p class="text-xs tracking-[0.2em] uppercase text-gray-400 mb-2 lg:hidden">Process</p>
+          <h2 class="text-3xl md:text-5xl font-semibold text-black mb-3">{title}</h2>
+          <p class="text-base text-gray-500 max-w-xl">{description}</p>
+        </div>
+
+        <!-- Steps : timeline verticale sur mobile, horizontale sur desktop -->
+        <div class="flex flex-col lg:flex-row gap-0">
+          {steps.map((step, index) => (
+            <div class="relative flex flex-row lg:flex-col gap-6 lg:gap-4 flex-1">
+
+              <!-- Connecteur desktop (ligne entre steps) -->
+              {index < steps.length - 1 && (
+                <div class="hidden lg:block absolute top-6 left-[calc(50%+24px)] right-0 h-px bg-black/10 z-0" />
+              )}
+
+              <!-- Connecteur mobile (ligne verticale) -->
+              {index < steps.length - 1 && (
+                <div class="lg:hidden absolute left-6 top-14 bottom-0 w-px bg-black/10" />
+              )}
+
+              <!-- Numéro + icône -->
+              <div class="relative z-10 shrink-0 flex flex-col items-center lg:items-start lg:px-8 first:lg:pl-0">
+                <div class="size-12 rounded-full bg-secondary flex items-center justify-center shadow-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={step.icon} />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Texte -->
+              <div class="pb-10 lg:pb-0 lg:px-6">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-xs font-mono text-gray-400">{step.step}</span>
+                  <div class="h-px w-4 bg-black/10"></div>
+                  <h3 class="text-lg font-semibold text-black">{step.title}</h3>
+                </div>
+                <p class="text-sm text-gray-500 leading-relaxed">{step.description}</p>
+              </div>
+
             </div>
-            <h3 class="text-xl font-semibold text-black group-hover:text-white mb-2">
-              {step.step}
-            </h3>
-            <p class="text-gray-600 group-hover:text-white">
-              {step.description}
-            </p>
-          </div>
-        ))
-      }
+          ))}
+        </div>
+
+      </div>
     </div>
   </div>
 </section>

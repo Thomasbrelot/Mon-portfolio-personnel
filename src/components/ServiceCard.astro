@@ -4,31 +4,36 @@ export interface ServiceCardProps {
   description: string;
   iconSvg: string;
 }
-
 interface ServiceCardData {
   service: ServiceCardProps;
+  index: number;
 }
-
-const { service } = Astro.props as ServiceCardData;
+const { service, index } = Astro.props as ServiceCardData;
+const num = String(index + 1).padStart(2, "0");
 ---
 
 <div
-  class="group rounded-3xl bg-white hover:bg-[linear-gradient(150deg,#b89cff,#4b3384)] p-6 border border-black/10 transition-all transform hover:-translate-y-2"
+  class="group rounded-3xl bg-white border border-black/5 hover:border-secondary/60 p-6 transition-all hover:-translate-y-1 hover:shadow-lg"
 >
-  <div
-    class="w-12 h-12 mb-4 bg-secondary text-white rounded-full flex items-center justify-center shadow-sm"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      class="h-6 w-6"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      set:html={service.iconSvg}
-    />
+  <div class="flex items-start justify-between mb-4">
+    <div
+      class="w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center shadow-sm"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        set:html={service.iconSvg}
+      />
+    </div>
+    <span class="text-xs font-mono text-gray-400 group-hover:text-white/40"
+      >{num}</span
+    >
   </div>
-  <h3 class="text-xl font-semibold text-black group-hover:text-white mb-2">
+  <h3 class="text-xl font-semibold text-black mb-2">
     {service.title}
   </h3>
-  <p class="text-gray-600 group-hover:text-white">{service.description}</p>
+  <p class="text-gray-600">{service.description}</p>
 </div>

@@ -16,9 +16,9 @@ const offcanvasData: OffcanvasMenuProps = {
     { label: "Services", href: "/services" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "Tarifs", href: "/pricing" },
-    { label: "Contact", href: "/contact" },
+    { label: "Contact", href: "/#contact" },
   ],
-  footerText: `© ${new Date().getFullYear()} Stefan | All rights reserved.`,
+  footerText: `© ${new Date().getFullYear()} Thomas Brelot | Tous droit réservés`,
 };
 ---
 
@@ -37,6 +37,8 @@ const offcanvasData: OffcanvasMenuProps = {
     <h2 class="font-light text-gray-500">Menu</h2>
     <button
       id="closeOffcanvas"
+      type="button"
+      aria-label="Close"
       class="absolute right-3 top-2 size-8 flex items-center justify-center text-gray-600 hover:text-red-600 transition duration-300"
     >
       <svg

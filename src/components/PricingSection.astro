@@ -1,100 +1,233 @@
 ---
-import PricingCard from "./PricingCard.astro";
-
-interface PricingPlan {
-  title: string;
-  price: string;
-  period: string;
-  description: string;
-  features: string[];
-  icon: string;
-  ctaText: string;
-  ctaLink: string;
-}
-
-interface Props {
-  plans?: PricingPlan[];
-}
-
-const {
-  plans = [
-    {
-      title: "Site Simple",
-      price: "À partir de 350€", // 10h de dev à 35€/h par exemple
-      period: "par projet",
-      description:
-        "Pour les petites entreprises ou projets personnels : site vitrine simple, responsive et fonctionnel.",
-      features: [
-        "Site jusqu’à 5 pages",
-        "Design responsive",
-        "Intégration de contenu fourni",
-        "Optimisation basique SEO",
-        "1 série de corrections",
-      ],
-      icon: "M5 13l4 4L19 7",
-      ctaText: "Me contacter",
-      ctaLink: "/contact",
-    },
-    {
-      title: "Site Pro",
-      price: "À partir de 700€", // ~20h à 35€/h
-      period: "par projet",
-      description:
-        "Pour les entreprises cherchant un site web complet et optimisé avec fonctionnalités avancées.",
-      features: [
-        "Site jusqu’à 10 pages",
-        "Design responsive et moderne",
-        "Formulaire de contact / newsletter",
-        "Optimisation SEO avancée",
-        "Intégration multilingue possible",
-        "2 séries de corrections",
-      ],
-      icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
-      ctaText: "Me contacter",
-      ctaLink: "/contact",
-    },
-    {
-      title: "Site Premium",
-      price: "Sur devis", // Projets complexes > 20h
-      period: "par projet",
-      description:
-        "Solution complète pour projets complexes ou sur mesure, incluant maintenance et optimisation avancée.",
-      features: [
-        "Site sur mesure illimité en pages",
-        "Design personnalisé et responsive",
-        "Fonctionnalités avancées (e-commerce, réservation, API...)",
-        "Optimisation SEO complète",
-        "Maintenance et support 1 mois inclus",
-        "Révisions illimitées",
-      ],
-      icon: "M13 10V3L4 14h7v7l9-11h-7z",
-      ctaText: "Me contacter",
-      ctaLink: "/contact",
-    },
-  ],
-} = Astro.props;
+const plans = [
+  {
+    name: "Site essentiel",
+    price: "900 €",
+    description:
+      "Un site professionnel, moderne et efficace pour présenter votre activité et permettre à vos clients de vous trouver facilement en ligne.",
+    features: [
+      "Site jusqu’à 5 pages environ",
+      "Design responsive et personnalisé",
+      "Formulaire de contact",
+      "Optimisation SEO basique",
+      "Optimisation des performances",
+      "Animations légères et modernes",
+      "Affichage de vos réseaux sociaux",
+      "1 série de corrections",
+      "Mise en ligne sur votre hébergement",
+    ],
+  },
+  {
+    name: "Site professionnel",
+    price: "1 400 €",
+    featured: true,
+    description:
+      "Un site complet et personnalisé, pensé pour valoriser votre entreprise, développer votre visibilité et transformer vos visiteurs en clients.",
+    features: [
+      "Site jusqu’à 10 pages environ",
+      "Design responsive et personnalisé",
+      "Formulaire de contact",
+      "Optimisation des performances",
+      "Optimisation SEO avancée",
+      "Animations dynamiques et modernes",
+      "Affichage de vos réseaux sociaux",
+      "Intégration d’une newsletter",
+      "Intégration multilingue possible",
+      "2 séries de corrections",
+      "Mise en ligne sur votre hébergement",
+    ],
+  },
+  {
+    name: "Site sur mesure",
+    price: "2 000 €+",
+    description:
+      "Une solution web entièrement personnalisée, conçue autour de vos objectifs, de vos besoins métier et de vos fonctionnalités spécifiques.",
+    features: [
+      "Pages et structure entièrement sur mesure",
+      "Design responsive et personnalisable",
+      "Formulaire de contact avancé",
+      "Réservation, paiement en ligne, API...",
+      "E-commerce complet",
+      "Animations et interactivité avancées",
+      "Optimisation des performances et de la sécurité",
+      "Optimisation SEO complète",
+      "Maintenance et support pendant 1 mois",
+      "Corrections adaptées au projet",
+      "Mise en ligne sur votre hébergement",
+    ],
+  },
+];
 ---
 
 <section
   id="pricing"
-  class="relative bg-gray-100 border-b border-black/10 py-16 md:py-20 overflow-hidden"
+  class="relative overflow-hidden border-b border-black/10 bg-white py-20 md:py-28"
 >
-  <div class="lg:max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-      {
-        plans.map((plan) => (
-          <PricingCard
-            title={plan.title}
-            price={plan.price}
-            period={plan.period}
-            description={plan.description}
-            features={plan.features}
-            icon={plan.icon}
-            ctaText={plan.ctaText}
-            ctaLink={plan.ctaLink}
-          />
-        ))
-      }
+  <!-- Halos -->
+  <div
+    class="pointer-events-none absolute -left-40 top-20 h-120 w-120 rounded-full bg-secondary/10 blur-3xl"
+  ></div>
+
+  <div
+    class="pointer-events-none absolute -right-40 bottom-10 h-120 w-120 rounded-full bg-purple-200/20 blur-3xl"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-6">
+
+    <!-- Header -->
+    <div class="mb-14 mx-auto max-w-2xl md:mx-0">
+      <div class="mb-5 flex justify-start">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-2"
+        >
+          <span class="h-2 w-2 rounded-full bg-secondary"></span>
+          <span
+            class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500"
+          >
+            Mes tarifs
+          </span>
+        </div>
+      </div>
+
+      <h2
+        class="text-center text-3xl font-semibold leading-tight tracking-tight text-gray-950 md:text-left md:text-4xl lg:text-5xl"
+      >
+        Des offres claires, <span class="font-normal italic text-secondary">
+          adaptées à votre projet.
+        </span>
+      </h2>
+
+      <p
+        class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-gray-600 md:mx-0 md:text-left md:text-lg"
+      >
+        Des formules pensées pour les artisans, les indépendants et petites entreprises. Chaque projet reste personnalisable selon vos besoins et votre budget. N’hésitez pas à me contacter pour un devis sur mesure.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+      {plans.map((plan) => (
+        <article
+          class:list={[
+            "group relative flex flex-col rounded-4xl border bg-white p-7 transition-all duration-300 md:p-8",
+            plan.featured
+              ? "border-secondary/30 shadow-xl shadow-secondary/10 lg:-translate-y-2"
+              : "border-black/10 hover:-translate-y-1 hover:border-secondary/20 hover:shadow-xl hover:shadow-black/5",
+          ]}
+        >
+
+          <!-- Badge -->
+          {plan.featured && (
+            <div
+              class="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-secondary px-4 py-1.5 text-xs font-semibold text-white shadow-lg shadow-secondary/20"
+            >
+              Le plus choisi
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="h-3.5 w-3.5"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2.5l2.93 5.94 6.57.95-4.75 4.63 1.12 6.54L12 17.47l-5.87 3.09 1.12-6.54L2.5 9.39l6.57-.95L12 2.5z"
+                />
+              </svg>
+            </div>
+          )}
+
+          <!-- Nom -->
+          <div>
+            <p class="text-base font-semibold text-gray-950">
+              {plan.name}
+            </p>
+
+            <!-- Prix -->
+            <div class="mt-2">
+              <div
+                class="inline-flex items-center gap-2 rounded-full px-2 text-secondary"
+              >
+                <span class="text-xl font-bold tracking-tight md:text-xl">
+                  À partir de
+                </span>
+
+                <span class="text-3xl font-bold tracking-tight md:text-3xl">
+                  {plan.price}
+                </span>
+              </div>
+
+              <p class="mt-2 text-base text-gray-400">
+                Par projet
+              </p>
+            </div>
+
+            <!-- Description -->
+            <p class="mt-6 text-sm leading-7 text-gray-500">
+              {plan.description}
+            </p>
+          </div>
+
+          <!-- Séparateur -->
+          <div class="my-7 h-px bg-black/5"></div>
+
+          <!-- Fonctionnalités -->
+          <ul class="space-y-3.5">
+            {plan.features.map((feature) => (
+              <li class="flex items-start gap-3 text-sm text-gray-600">
+                <span
+                  class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4L19 6" />
+                  </svg>
+                </span>
+
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          <!-- Bouton -->
+          <div class="mt-auto pt-8">
+            <a
+              href="/#contact"
+              class="flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-secondary/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-secondary/30"
+            >
+              Discuter de mon projet
+
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+
+        </article>
+      ))}
+
     </div>
   </div>
 </section>

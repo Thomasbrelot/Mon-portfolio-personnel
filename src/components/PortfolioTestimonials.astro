@@ -1,0 +1,110 @@
+---
+const testimonials = [
+  {
+    name: "Trésor d'Aluna",
+    role: "Entrepreneur",
+    text:
+      "Thomas crée des sites modernes, fiables et faciles à utiliser, avec un travail efficace et soigné. Collaborer avec lui est toujours agréable et enrichissant grâce à ses idées innovantes.",
+  },
+  {
+    name: "M.tabarrin",
+    role: "Développeur Web full stack",
+    text:
+      "Thomas a travaillé sur des projets simples comme complexes. Sa persévérance a permis une remise en ligne rapide et sans bug, et il a fait preuve d’une grande réactivité dans la communication.",
+  },
+  {
+    name: "Le-Gallus",
+    role: "Location de gîtes",
+    text:
+      "Thomas a mis à jour notre site en corrigeant les photos, ajoutant le multilingue et en améliorant plusieurs points. Sa réactivité et son professionnalisme ont rendu la mise en ligne fluide et sans bug.",
+  },
+  {
+    name: "Sia",
+    role: "Location de gîtes",
+    text:
+      "Ses conseils sur la structure de mon site ont clarifié et optimisé ma présence en ligne. Cela a rendu mon site plus professionnel et efficace. Un grand merci à Thomas qui a su être précis et bienveillant !",
+  },
+];
+---
+
+<section class="relative overflow-hidden border-b border-black/10 bg-gray-50 py-20 md:py-28">
+  <div class="mx-auto max-w-7xl px-6">
+
+    <!-- Header -->
+    <div class="mb-14 max-w-3xl">
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-secondary">
+        Ils m'ont fait confiance
+      </p>
+
+      <h2 class="text-3xl font-bold leading-tight tracking-tight text-gray-950 md:text-5xl">
+        Des collaborations qui parlent <span class="text-secondary">d'elles-mêmes.</span>
+      </h2>
+
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-gray-500 md:text-lg">
+        Au-delà du résultat final, une bonne collaboration repose sur
+        l'écoute, la réactivité et la confiance.
+      </p>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      {testimonials.map((testimonial, index) => (
+        <article
+          class="group relative overflow-hidden rounded-3xl border border-black/5 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-secondary/20 hover:shadow-xl hover:shadow-black/5 md:p-8"
+        >
+          <!-- Quote -->
+          <div class="flex items-start justify-between gap-6">
+            <div
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-secondary/10 text-secondary"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 21c3 0 6-3 6-6V9H3v6h3" />
+                <path d="M15 21c3 0 6-3 6-6V9h-6v6h3" />
+              </svg>
+            </div>
+
+            <span class="text-xs font-semibold tracking-[0.2em] text-gray-300">
+              0{index + 1}
+            </span>
+          </div>
+
+          <!-- Text -->
+          <p class="mt-7 text-base leading-8 text-gray-600">
+            “{testimonial.text}”
+          </p>
+
+          <!-- Author -->
+          <div class="mt-8 flex items-center gap-3 border-t border-black/5 pt-6">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-950 text-sm font-semibold text-white">
+              {testimonial.name.charAt(0)}
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-gray-950">
+                {testimonial.name}
+              </p>
+
+              <p class="mt-0.5 text-xs text-gray-400">
+                {testimonial.role}
+              </p>
+            </div>
+          </div>
+
+          <!-- Hover line -->
+          <div class="absolute bottom-0 left-0 h-1 w-0 bg-secondary transition-all duration-300 group-hover:w-full"></div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

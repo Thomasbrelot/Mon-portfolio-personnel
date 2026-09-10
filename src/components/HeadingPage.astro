@@ -6,27 +6,77 @@ interface Props {
   title: string;
   description: string;
   position?: "absolute" | "fixed";
+  availability?: boolean;
+  stats?: { label: string; value: string }[];
 }
 
-const { title, description, position = "fixed" } = Astro.props;
+const {
+  title,
+  description,
+  position = "fixed",
+  availability = true,
+  stats = [
+    { value: "3+", label: "Clients satisfaits" },
+    { value: "7+", label: "Projets réalisés" },
+    { value: "3+", label: "Ans d'expérience" },
+  ],
+} = Astro.props;
 ---
 
 <section
   id="heading-page"
-  class="relative bg-gray-200 border-b border-black/10 pt-24 pb-8 flex flex-col items-center justify-center overflow-hidden"
+  class="relative bg-gray-200 border-b border-black/10 pt-24 pb-30 flex flex-col items-center justify-center overflow-hidden min-h-420px"
 >
   {position === "fixed" ? <TableFixed /> : <TableAbsolute />}
 
   <div class="lg:max-w-7xl mx-auto px-6 relative text-center">
-    <div class="relative max-w-3xl mx-auto py-12">
-      <h1
-        class="text-4xl md:text-5xl font-semibold mb-3 text-black leading-tight md:leading-tight"
-      >
+    <div
+      class="relative max-w-3xl mx-auto lg:py-16 flex flex-col items-center gap-6"
+    >
+      <!-- Badge disponibilité -->
+      {
+        availability && (
+          <div class="flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-lime-200 rounded-full px-4 py-1.5 w-fit">
+            <div class="size-2 bg-lime-500 rounded-full animate-pulse" />
+            <span class="text-sm text-lime-700 font-medium">
+              Disponible pour de nouveaux projets
+            </span>
+          </div>
+        )
+      }
+
+      <!-- Titre -->
+      <h1 class="text-4xl md:text-6xl font-semibold text-black leading-tight">
         {title}
       </h1>
-      <p class="text-xl md:text-2xl text-gray-700 max-w-2xl mx-auto">
+
+      <!-- Description -->
+      <p class="text-lg md:text-xl text-gray-600 max-w-xl">
         {description}
       </p>
+
+      <!-- Séparateur -->
+      <div class="flex items-center gap-3 w-full max-w-xs">
+        <div class="flex-1 h-px bg-black/10"></div>
+        <div class="size-1.5 rounded-full bg-black/20"></div>
+        <div class="flex-1 h-px bg-black/10"></div>
+      </div>
+
+      <!-- Stats -->
+      <div
+        class="flex flex-wrap items-center justify-center gap-4 md:gap-8 lg:gap-16"
+      >
+        {
+          stats.map((stat) => (
+            <div class="flex flex-col items-center">
+              <span class="text-3xl md:text-4xl font-semibold text-black">
+                {stat.value}
+              </span>
+              <span class="text-sm text-gray-500 mt-0.5">{stat.label}</span>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>

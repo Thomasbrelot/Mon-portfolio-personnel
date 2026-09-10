@@ -1,0 +1,210 @@
+---
+interface Project {
+  title: string;
+  category: string;
+  type: string;
+  description: string;
+  image: string;
+  href?: string;
+  featured?: boolean;
+}
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-white py-20 md:py-28">
+  <div class="mx-auto max-w-7xl px-6">
+
+    <!-- Header -->
+    <div class="mb-14 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-3xl">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-secondary">
+          Mes réalisations
+        </p>
+
+        <h2 class="text-3xl font-bold leading-tight tracking-tight text-gray-950 md:text-5xl">
+          Des projets concrets,
+          <span class="text-secondary">des réponses différentes.</span>
+        </h2>
+      </div>
+
+      <p class="max-w-sm text-sm leading-7 text-gray-500 md:text-right">
+        Chaque projet répond à un besoin spécifique, avec une attention
+        particulière portée au design, à l'expérience utilisateur et aux
+        performances.
+      </p>
+    </div>
+
+    <!-- Featured project -->
+    {
+      projects
+        .filter((project) => project.featured)
+        .map((project) => (
+          <article class="group relative mb-6 overflow-hidden rounded-4xl border border-black/10 bg-gray-950">
+            <div class="grid min-h-130 grid-cols-1 lg:grid-cols-[1.15fr_0.85fr]">
+
+              <!-- Image -->
+              <div class="relative min-h-80 overflow-hidden lg:min-h-130">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="eager"
+                />
+
+                <div class="absolute inset-0 bg-linear-to-t from-gray-950/80 via-gray-950/10 to-transparent"></div>
+
+                <div class="absolute left-6 top-6">
+                  <span class="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md">
+                    Projet principal
+                  </span>
+                </div>
+              </div>
+
+              <!-- Content -->
+              <div class="flex flex-col justify-between p-7 text-white md:p-10 lg:p-12">
+                <div>
+                  <div class="flex items-center gap-3">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-secondary">
+                      {project.type}
+                    </span>
+
+                    <span class="h-1 w-1 rounded-full bg-white/30"></span>
+
+                    <span class="text-xs text-white/50">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-6 text-3xl font-bold tracking-tight md:text-4xl">
+                    {project.title}
+                  </h3>
+
+                  <p class="mt-5 max-w-xl text-sm leading-7 text-white/60 md:text-base">
+                    {project.description}
+                  </p>
+                </div>
+
+                <div class="mt-10">
+                  {project.href ? (
+                    <a
+                      href={project.href}
+                      class="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-gray-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary hover:text-white"
+                    >
+                      Découvrir le projet
+
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M5 12h14" />
+                        <path d="m13 6 6 6-6 6" />
+                      </svg>
+                    </a>
+                  ) : (
+                    <span class="inline-flex items-center gap-3 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-white/70">
+                      Projet en cours
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+    }
+
+    <!-- Other projects -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {
+        projects
+          .filter((project) => !project.featured)
+          .map((project) => (
+            <article class="group overflow-hidden rounded-[1.75rem] border border-black/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-secondary/20 hover:shadow-2xl hover:shadow-black/5">
+
+              <!-- Image -->
+              <div class="relative aspect-16/10 overflow-hidden bg-gray-100">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+
+                <div class="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+
+                <div class="absolute left-5 top-5">
+                  <span class="rounded-full border border-white/20 bg-black/30 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                    {project.category}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Content -->
+              <div class="p-6 md:p-7">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
+                    {project.type}
+                  </span>
+
+                  <span class="text-xs text-gray-400">
+                    {project.category}
+                  </span>
+                </div>
+
+                <h3 class="mt-4 text-2xl font-semibold tracking-tight text-gray-950">
+                  {project.title}
+                </h3>
+
+                <p class="mt-3 text-sm leading-7 text-gray-500">
+                  {project.description}
+                </p>
+
+                <div class="mt-6">
+                  {project.href ? (
+                    <a
+                      href={project.href}
+                      class="inline-flex items-center gap-2 text-sm font-semibold text-gray-950 transition-colors hover:text-secondary"
+                    >
+                      Voir le projet
+
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="transition-transform duration-300 group-hover:translate-x-1"
+                      >
+                        <path d="M5 12h14" />
+                        <path d="m13 6 6 6-6 6" />
+                      </svg>
+                    </a>
+                  ) : (
+                    <span class="text-sm font-medium text-gray-400">
+                      Projet en développement
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))
+      }
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,116 @@
+---
+const benefits = [
+  {
+    number: "01",
+    title: "Une solution vraiment sur mesure",
+    description:
+      "Pas de modèle imposé ni de site cloné. Je construis chaque projet autour de votre activité, de votre identité et de vos objectifs.",
+  },
+  {
+    number: "02",
+    title: "Un interlocuteur unique",
+    description:
+      "Vous échangez directement avec la personne qui conçoit et développe votre site. Moins d’intermédiaires, plus de simplicité et de réactivité.",
+  },
+  {
+    number: "03",
+    title: "La performance dès le départ",
+    description:
+      "Performance, responsive, SEO et qualité du code sont pris en compte dès la conception pour obtenir un site rapide et agréable à utiliser.",
+  },
+];
+---
+
+<section
+  class="relative overflow-hidden border-b border-black/10 bg-white py-20 md:py-28"
+>
+  <div class="mx-auto max-w-7xl px-6">
+    <!-- En-tête -->
+    <div class="mb-14 max-w-3xl">
+      <p
+        class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-secondary"
+      >
+        Pourquoi travailler ensemble ?
+      </p>
+
+      <h2
+        class="text-3xl font-bold leading-tight tracking-tight text-gray-950 md:text-5xl"
+      >
+        Un accompagnement humain,
+        <span class="text-secondary"
+          >du premier échange à la mise en ligne.</span
+        >
+      </h2>
+
+      <p
+        class="mt-6 max-w-2xl text-base leading-relaxed text-gray-500 md:text-lg"
+      >
+        Mon objectif n’est pas simplement de vous livrer un site. Je veux
+        construire avec vous un outil qui représente votre activité et qui
+        puisse réellement vous aider à la développer.
+      </p>
+    </div>
+
+    <!-- Avantages -->
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+      {
+        benefits.map((benefit) => (
+          <article class="group relative overflow-hidden rounded-3xl border border-black/5 bg-gray-50 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/20 hover:bg-white hover:shadow-xl hover:shadow-black/5 md:p-8">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold tracking-[0.2em] text-secondary">
+                {benefit.number}
+              </span>
+
+              <div class="h-px w-12 bg-black/10 transition-all duration-300 group-hover:w-20 group-hover:bg-secondary/40" />
+            </div>
+
+            <h3 class="mt-10 text-xl font-semibold tracking-tight text-gray-950 md:text-2xl">
+              {benefit.title}
+            </h3>
+
+            <p class="mt-4 text-sm leading-7 text-gray-500 md:text-base">
+              {benefit.description}
+            </p>
+
+            <div class="absolute bottom-0 left-0 h-1 w-0 bg-secondary transition-all duration-300 group-hover:w-full" />
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Phrase forte -->
+    <div
+      class="mt-8 flex flex-col gap-6 rounded-3xl border border-secondary/10 bg-secondary/5 p-7 md:flex-row md:items-center md:justify-between md:p-9"
+    >
+      <div>
+        <p class="text-sm font-semibold text-gray-950">
+          Vous avez une idée mais vous ne savez pas par où commencer ?
+        </p>
+
+        <p class="mt-2 text-sm leading-relaxed text-gray-500">
+          Aucun problème. Le premier échange permet justement de définir
+          ensemble la meilleure solution.
+        </p>
+      </div>
+
+      <a
+        href="/#contact"
+        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gray-950 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary"
+      >
+        Échanger sur mon projet
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="h-4 w-4"
+        >
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

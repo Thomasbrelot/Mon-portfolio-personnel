@@ -1,0 +1,89 @@
+---
+const story = {
+  eyebrow: "Mon parcours",
+  title: "De l’atelier au code.",
+  intro:
+    "Avant de concevoir des sites web, je réparais des moteurs. Une expérience qui m’a appris à chercher la cause d’un problème, à être précis et surtout à aller jusqu’au bout.",
+  paragraphs: [
+    "Mécanicien automobile pendant plusieurs années, j’ai développé une approche très concrète du travail : comprendre, diagnostiquer, résoudre et vérifier. Des réflexes qui me servent encore aujourd’hui dans chaque projet web.",
+    "Lorsque j’ai découvert le développement web, j’ai retrouvé cette même satisfaction : partir d’une idée ou d’un problème, construire une solution et voir progressivement le résultat prendre forme.",
+    "Je me suis alors formé à travers des projets personnels, des formations et énormément de pratique. J’ai appris en construisant, en testant, en faisant des erreurs et surtout en cherchant constamment à progresser.",
+  ],
+};
+---
+
+<section
+  class="relative overflow-hidden border-b border-black/10 bg-gray-100 py-20 md:py-28"
+>
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-20">
+      <!-- Colonne gauche -->
+      <div class="lg:col-span-4">
+        <div class="lg:sticky lg:top-24">
+          <p
+            class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-secondary"
+          >
+            {story.eyebrow}
+          </p>
+
+          <h2
+            class="text-4xl font-bold leading-tight tracking-tight text-gray-950 md:text-5xl"
+          >
+            {story.title}
+          </h2>
+
+          <div class="mt-7 h-px w-16 bg-secondary"></div>
+
+          <p class="mt-7 text-base leading-relaxed text-gray-500 md:text-lg">
+            {story.intro}
+          </p>
+        </div>
+      </div>
+
+      <!-- Colonne droite -->
+      <div class="lg:col-span-8">
+        <div class="space-y-8">
+          {
+            story.paragraphs.map((paragraph, index) => (
+              <div class="relative pl-8 md:pl-10">
+                <div class="absolute left-0 top-1.5 flex h-6 w-6 items-center justify-center rounded-full border border-secondary/30 bg-white">
+                  <span class="h-2 w-2 rounded-full bg-secondary" />
+                </div>
+
+                {index < story.paragraphs.length - 1 && (
+                  <div class="absolute -bottom-8 left-2.75 top-8 w-px bg-black/10" />
+                )}
+
+                <p class="text-base leading-[1.9] text-gray-600 md:text-lg">
+                  {paragraph}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- Signature / conclusion -->
+        <div
+          class="mt-12 rounded-3xl border border-black/5 bg-white p-7 shadow-sm md:p-9"
+        >
+          <p
+            class="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400"
+          >
+            Aujourd’hui
+          </p>
+
+          <p class="mt-4 text-lg leading-relaxed text-gray-700 md:text-xl">
+            J’accompagne les <strong class="font-semibold text-gray-950">
+              artisans, indépendants et petites entreprises</strong
+            > dans la création de sites web modernes, rapides et adaptés à leurs objectifs.
+          </p>
+
+          <p class="mt-4 text-base leading-relaxed text-gray-500">
+            Pas de solution générique : chaque projet est pensé pour
+            correspondre à l’activité, à l’image et aux besoins de l’entreprise.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

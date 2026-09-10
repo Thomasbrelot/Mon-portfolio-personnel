@@ -13,12 +13,12 @@ interface Props {
 }
 
 const {
-  contactTitle = "Entrons en contact",
+  contactTitle = "Parlons de votre projet",
   formTitle = "Envoyer un message",
   details = [
     {
-      title: "Adresse",
-      content: "Coutances, manche, France",
+      title: "Localisation",
+      content: "Coutances, Manche, Normandie",
       icon: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z",
     },
     {
@@ -35,108 +35,232 @@ const {
     },
   ],
 } = Astro.props;
+
+const subjects = [
+  "Site vitrine",
+  "Site e-commerce",
+  "Application web",
+  "Refonte de site",
+  "Maintenance / SEO",
+  "Autre",
+];
 ---
 
 <section
   id="contact-me"
-  class="relative bg-white py-16 md:py-20 overflow-hidden"
+  class="relative bg-white border-b border-black/10 py-16 md:py-24 overflow-hidden"
 >
-  <div class="lg:max-w-5xl mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8">
-      <!-- Contact Details -->
-      <div class="relative">
-        <h3 class="text-2xl font-semibold text-black mb-6">{contactTitle}</h3>
-        <div class="space-y-6">
-          {
-            details.map((detail) => (
-              <div class="flex items-start gap-4">
-                <div class="w-10 h-10 bg-secondary text-white rounded-full flex items-center justify-center shadow-sm">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d={detail.icon}
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="text-lg font-semibold text-black">
-                    {detail.title}
-                  </h4>
-                  {detail.link ? (
-                    <p class="text-gray-600">
-                      <a
-                        href={detail.link}
-                        class="hover:text-lime-400 transition-colors"
-                      >
-                        {detail.content}
-                      </a>
-                    </p>
-                  ) : (
-                    <p class="text-gray-600">{detail.content}</p>
-                  )}
-                </div>
-              </div>
-            ))
-          }
-        </div>
+  <div class="max-w-7xl mx-auto px-6 relative">
+    <div class="flex flex-col lg:flex-row gap-8">
+      <!-- Titre vertical gauche -->
+      <div class="hidden lg:flex w-20 items-center justify-start lg:order-1">
+        <h2
+          class="lg:text-[100px] lg:-translate-x-64 lg:text-gray-400 lg:uppercase transform lg:-rotate-90 whitespace-nowrap font-semibold"
+        >
+          Contact
+        </h2>
       </div>
-      <!-- Contact Form -->
-      <div class="relative">
-        <h3 class="text-2xl font-semibold text-black mb-6">{formTitle}</h3>
-        <form action="/submit" method="POST" class="space-y-4">
-          <div>
-            <label for="name" class="block text-sm font-medium text-gray-700"
-              >Nom-Prénom</label
-            >
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required
-              class="mt-1 w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-lime-400 focus:ring focus:ring-lime-200 focus:ring-opacity-50 transition-all"
-              placeholder="Votre Nom-Prénom"
-            />
-          </div>
-          <div>
-            <label for="email" class="block text-sm font-medium text-gray-700"
-              >Email</label
-            >
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              class="mt-1 w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-lime-400 focus:ring focus:ring-lime-200 focus:ring-opacity-50 transition-all"
-              placeholder="Votre Email"
-            />
-          </div>
-          <div>
-            <label for="message" class="block text-sm font-medium text-gray-700"
-              >Message</label
-            >
-            <textarea
-              id="message"
-              name="message"
-              required
-              rows="4"
-              class="mt-1 w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-lime-400 focus:ring focus:ring-lime-200 focus:ring-opacity-50 transition-all"
-              placeholder="Votre Message"></textarea>
-          </div>
-          <button
-            type="submit"
-            class="bg-secondary shadow-sm text-white px-8 py-3 rounded-full font-semibold hover:bg-purple-400 transition-all transform w-full"
+
+      <!-- Contenu -->
+      <div class="lg:order-2 grow">
+        <!-- Header -->
+        <!-- Header -->
+        <div class="mb-12 border-b border-black/10 pb-8">
+          <p
+            class="text-xs tracking-[0.2em] uppercase text-gray-400 mb-2 lg:hidden"
           >
-            Envoyer le message
-          </button>
-        </form>
+            Contact
+          </p>
+          <h2
+            class="text-3xl md:text-5xl font-semibold text-black mb-4 lg:text-center"
+          >
+            {contactTitle}
+          </h2>
+          <p class="text-base text-gray-500 max-w-xl lg:text-center lg:mx-auto">
+            Une idée, un projet, une question ? Je réponds sous 24h. L'appel
+            découverte est gratuit et sans engagement.
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start"
+        >
+          <!-- Infos de contact -->
+          <div class="flex flex-col gap-8">
+            <!-- Détails -->
+            <div class="flex flex-col gap-5">
+              {
+                details.map((detail) => (
+                  <div class="flex items-center gap-4">
+                    <div class="size-10 rounded-xl bg-gray-100 flex items-center justify-center shrink-0">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5 text-secondary"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d={detail.icon}
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-xs tracking-wide uppercase text-gray-400 mb-0.5">
+                        {detail.title}
+                      </p>
+                      {detail.link ? (
+                        <a
+                          href={detail.link}
+                          class="text-sm font-medium text-black hover:text-secondary transition-colors"
+                        >
+                          {detail.content}
+                        </a>
+                      ) : (
+                        <p class="text-sm font-medium text-black">
+                          {detail.content}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+
+            <!-- Séparateur -->
+            <div class="h-px bg-black/10"></div>
+
+            <!-- CTA Calendly -->
+            <div class="bg-gray-50 rounded-2xl border border-black/5 p-6">
+              <p class="text-xs tracking-[0.15em] uppercase text-gray-400 mb-2">
+                Préférez un appel ?
+              </p>
+              <p class="text-sm text-gray-600 mb-6 leading-relaxed">
+                Réservez directement un créneau de 30 minutes pour discuter de
+                votre projet. Gratuit, sans engagement.
+              </p>
+              <a
+                href="https://calendly.com/brelotthomas/reunion-client"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-secondary text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-purple-400 transition-all"
+              >
+                Appel découverte gratuit
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Formulaire -->
+          <div class="bg-gray-50 rounded-2xl border border-black/5 p-6 md:p-8">
+            <p class="text-xs tracking-[0.2em] uppercase text-gray-400 mb-6">
+              {formTitle}
+            </p>
+            <form
+              action="https://formspree.io/f/mjgapaol"
+              method="POST"
+              class="flex flex-col gap-4"
+            >
+              <!-- Nom -->
+              <div>
+                <label
+                  for="name"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Nom & Prénom</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  placeholder="Thomas Dupont"
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all"
+                />
+              </div>
+
+              <!-- Email -->
+              <div>
+                <label
+                  for="email"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="thomas@exemple.fr"
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all"
+                />
+              </div>
+
+              <!-- Sujet -->
+              <div>
+                <label
+                  for="subject"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Type de projet</label
+                >
+                <select
+                  id="subject"
+                  name="subject"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm text-gray-700 focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all appearance-none cursor-pointer"
+                >
+                  <option value="" disabled selected
+                    >Sélectionnez un type de projet</option
+                  >
+                  {
+                    subjects.map((subject) => (
+                      <option value={subject}>{subject}</option>
+                    ))
+                  }
+                </select>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label
+                  for="message"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Message</label
+                >
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows="4"
+                  placeholder="Décrivez votre projet en quelques lignes..."
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-secondary text-white px-8 py-3.5 rounded-full font-semibold hover:bg-purple-400 transition-all shadow-sm mt-2"
+              >
+                Envoyer le message
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   </div>

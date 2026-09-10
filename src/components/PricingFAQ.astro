@@ -1,0 +1,97 @@
+---
+const faqs = [
+  {
+    question: "Les tarifs sont-ils définitifs ?",
+    answer:
+      "Les tarifs affichés sont des prix de départ. Chaque projet étant différent, un devis personnalisé est établi en fonction de vos besoins, du nombre de pages et des fonctionnalités souhaitées.",
+  },
+  {
+    question: "Comment se déroule le paiement ?",
+    answer:
+      "Le paiement est généralement réparti entre un acompte au démarrage du projet et le solde à la livraison. Les modalités exactes sont précisées dans le devis.",
+  },
+  {
+    question: "Combien de temps faut-il pour créer un site ?",
+    answer:
+      "La durée dépend de la complexité du projet, du nombre de pages et des fonctionnalités. Après notre premier échange, je peux vous donner une estimation adaptée à votre projet.",
+  },
+  {
+    question: "Est-ce que je peux demander des modifications ?",
+    answer:
+      "Oui. Des séries de corrections sont prévues dans les différentes formules afin de vous permettre d'ajuster le rendu avant la mise en ligne.",
+  },
+  {
+    question: "Est-ce que vous vous occupez de la mise en ligne ?",
+    answer:
+      "Oui. La mise en ligne peut être prise en charge dans le cadre du projet, sur votre hébergement ou sur une solution adaptée à vos besoins.",
+  },
+  {
+    question: "Proposez-vous de la maintenance après la mise en ligne ?",
+    answer:
+      "Oui. Je peux continuer à vous accompagner après la mise en ligne pour les corrections, évolutions, mises à jour et optimisations de votre site.",
+  },
+];
+---
+
+<section class="border-b border-black/10 bg-white py-20 md:py-28">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="mx-auto mb-14 max-w-3xl text-center">
+      <p
+        class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-secondary"
+      >
+        FAQ
+      </p>
+
+      <h2 class="text-3xl font-bold tracking-tight text-gray-950 md:text-5xl">
+        Les réponses aux questions <span class="text-secondary"
+          >les plus fréquentes.</span
+        >
+      </h2>
+
+      <p
+        class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-gray-500 md:text-lg"
+      >
+        Une question sur les tarifs, le fonctionnement ou le déroulement d’un
+        projet ? Vous trouverez probablement votre réponse ici.
+      </p>
+    </div>
+
+    <div
+      class="divide-y divide-black/10 rounded-3xl border border-black/10 bg-gray-50 px-6 md:px-8"
+    >
+      {
+        faqs.map((faq) => (
+          <details class="group py-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left">
+              <span class="text-base font-semibold text-gray-950 md:text-lg">
+                {faq.question}
+              </span>
+
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-gray-500 transition-all duration-300 group-open:border-secondary group-open:bg-secondary group-open:text-white">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="transition-transform duration-300 group-open:rotate-45"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+              </span>
+            </summary>
+
+            <p class="mt-4 max-w-3xl pr-10 text-sm leading-7 text-gray-500 md:text-base">
+              {faq.answer}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

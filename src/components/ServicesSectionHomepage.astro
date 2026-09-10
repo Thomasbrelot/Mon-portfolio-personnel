@@ -1,0 +1,159 @@
+---
+const services = [
+  {
+    number: "01",
+    title: "Création de site web",
+    description:
+      "Un site moderne, responsive et professionnel pour présenter votre activité, vos services et permettre à vos clients de vous contacter facilement.",
+    iconSvg:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621a3 3 0 01-.879-2.122V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />',
+  },
+  {
+    number: "02",
+    title: "Refonte de site existant",
+    description:
+      "Modernisation du design, amélioration de l'expérience utilisateur et optimisation technique pour donner une nouvelle vie à votre site.",
+    iconSvg:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />',
+  },
+  {
+    number: "03",
+    title: "E-commerce",
+    description:
+      "Une boutique en ligne sur mesure pour présenter vos produits, gérer vos commandes et permettre à vos clients d'acheter simplement.",
+    iconSvg:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />',
+  },
+  {
+    number: "04",
+    title: "Fonctionnalités sur mesure",
+    description:
+      "Réservation, paiement en ligne, espace client, formulaires avancés, API ou fonctionnalités spécifiques : votre site s'adapte à vos besoins.",
+    iconSvg:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 13.5V3.75m0 9.75a1.5 1.5 0 010 3m0-3a1.5 1.5 0 000 3m0 3.75V16.5m12-3V3.75m0 9.75a1.5 1.5 0 010 3m0-3a1.5 1.5 0 000 3m0 3.75V16.5m-6-9V3.75m0 3.75a1.5 1.5 0 010 3m0-3a1.5 1.5 0 000 3m0 9.75V10.5" />',
+  },
+  {
+    number: "05",
+    title: "SEO & performance",
+    description:
+      "Un site rapide, techniquement optimisé et structuré pour améliorer votre visibilité sur les moteurs de recherche et offrir une meilleure expérience à vos visiteurs.",
+    iconSvg:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.25 18L9 11.25l4.306 4.306a11.95 11.95 0 015.814-5.518l2.74-1.22m0 0l-5.94-2.281m5.94 2.28l-2.28 5.941" />',
+  },
+  {
+    number: "06",
+    title: "Maintenance & évolution",
+    description:
+      "Mises à jour, corrections, sécurité et améliorations pour garder un site fiable et le faire évoluer avec votre activité.",
+    iconSvg:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.75 6.75a4.5 4.5 0 01-4.884 4.484c-1.076-.091-2.264.071-2.95.904l-7.152 8.684a2.548 2.548 0 11-3.586-3.586l8.684-7.152c.833-.686.995-1.874.904-2.95a4.5 4.5 0 016.336-4.486l-3.276 3.276a3.004 3.004 0 002.25 2.25l3.276-3.276c.256.565.398 1.192.398 1.852z" />',
+  },
+];
+---
+
+<section id="services" class="relative overflow-hidden bg-white py-24 md:py-28">
+  <!-- Halo -->
+  <div
+    class="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-purple-500/10 blur-3xl"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-6">
+    <!-- Header -->
+    <div class="mb-14 mx-auto max-w-2xl md:mx-0">
+      <div class="mb-5 flex justify-start">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-2"
+        >
+          <span class="h-2 w-2 rounded-full bg-secondary"></span>
+          <span
+            class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500"
+          >
+            Mes services
+          </span>
+        </div>
+      </div>
+
+      <h2
+        class="text-center text-3xl font-semibold leading-tight tracking-tight text-gray-950 md:text-left md:text-4xl lg:text-5xl"
+      >
+        Des solutions web <span class="font-normal italic text-secondary">
+          adaptées à votre activité.
+        </span>
+      </h2>
+
+      <p
+        class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-gray-600 md:mx-0 md:text-left md:text-lg"
+      >
+        De la création d'un site vitrine au développement d'une application sur
+        mesure, je vous accompagne avec une approche simple, moderne et adaptée
+        à vos besoins.
+      </p>
+    </div>
+    <!-- Services -->
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        services.map((service) => (
+          <article class="group relative overflow-hidden rounded-[1.75rem] border border-gray-200 bg-gray-50 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/30 hover:bg-white hover:shadow-xl hover:shadow-gray-200/60">
+            <div class="mb-8 flex items-center justify-between">
+              <span class="font-mono text-sm text-gray-400">
+                {service.number}
+              </span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-8 w-8 text-secondary"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                set:html={service.iconSvg}
+              />
+            </div>
+
+            <h3 class="text-xl font-semibold tracking-tight text-gray-950">
+              {service.title}
+            </h3>
+
+            <p class="mt-3 text-sm leading-relaxed text-gray-600">
+              {service.description}
+            </p>
+
+            <div class="mt-7 h-px w-10 bg-gray-200 transition-all duration-300 group-hover:w-16 group-hover:bg-secondary" />
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Bottom CTA -->
+    <div
+      class="mt-14 flex flex-col gap-6 rounded-[1.75rem] bg-gray-950 px-7 py-7 md:flex-row md:items-center md:justify-between md:px-9"
+    >
+      <div>
+        <p class="text-lg font-semibold text-white">
+          Vous avez un projet en tête ?
+        </p>
+        <p class="mt-1 text-sm text-gray-400">
+          Parlons-en et voyons ensemble la solution la plus adaptée.
+        </p>
+      </div>
+
+      <div class="flex flex-col mt-2 gap-4 sm:flex-row md:shrink-0">
+        <a
+          href="/services"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-6 py-3 text-sm font-semibold text-gray-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary hover:bg-secondary hover:text-white sm:w-auto"
+        >
+          Découvrir mes services
+        </a>
+
+        <a
+          href="#contact"
+          data-scroll="smooth"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-secondary/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-purple-400 sm:w-auto"
+        >
+          Parler de mon projet
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../scripts/smoothScroll.js"></script>

@@ -1,0 +1,231 @@
+---
+const aboutData = {
+  eyebrow: "À propos",
+  title: "De l’atelier au code.",
+  highlight: "Une même exigence, un autre terrain.",
+  intro:
+    "Avant de coder, je réparais des moteurs. Cette expérience m’a appris à travailler avec rigueur, à chercher des solutions concrètes et surtout à ne jamais perdre de vue le résultat.",
+  description:
+    "Aujourd’hui, je mets cette approche au service des indépendants, artisans et petites entreprises qui souhaitent développer une présence en ligne professionnelle.",
+  technologies: [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Vue.js",
+    "Svelte",
+    "Astro",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Git",
+  ],
+};
+
+const values = [
+  {
+    title: "Du concret",
+    description:
+      "Je privilégie les solutions utiles et efficaces. Chaque choix technique doit avoir une vraie raison d'être.",
+    iconSvg:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />',
+  },
+  {
+    title: "À l'écoute",
+    description:
+      "Je prends le temps de comprendre votre activité et vos besoins pour construire une solution réellement adaptée.",
+    iconSvg:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />',
+  },
+  {
+    title: "Le souci du détail",
+    description:
+      "Design, responsive, performances, SEO ou qualité du code : chaque détail compte.",
+    iconSvg:
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />',
+  },
+];
+---
+
+<section
+  id="about"
+  class="relative overflow-hidden bg-gray-100 py-20 md:py-24 lg:py-28"
+>
+  <!-- Halos -->
+  <div
+    class="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-secondary/10 blur-3xl"
+  >
+  </div>
+
+  <div
+    class="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-secondary/10 blur-3xl"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-14 mx-auto max-w-2xl md:mx-0">
+      <div class="mb-5 flex justify-start">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-2"
+        >
+          <span class="h-2 w-2 rounded-full bg-secondary"></span>
+          <span
+            class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500"
+          >
+            {aboutData.eyebrow}
+          </span>
+        </div>
+      </div>
+
+      <h2
+        class="text-center text-3xl font-semibold leading-tight tracking-tight text-gray-950 md:text-left md:text-4xl lg:text-5xl"
+      >
+        {aboutData.title}
+        <span class="block font-normal italic text-secondary">
+          {aboutData.highlight}
+        </span>
+      </h2>
+
+      <p
+        class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-gray-600 md:mx-0 md:text-left md:text-lg"
+      >
+        {aboutData.intro}
+      </p>
+    </div>
+
+    <!-- Parcours -->
+    <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+      <!-- Photo -->
+      <div
+        class="group relative min-h-105 overflow-hidden rounded-4xl bg-gray-200 md:min-h-120"
+      >
+        <img
+          src="/img/PhotodeMoi.webp"
+          alt="Thomas Brelot - Développeur web freelance"
+          class="absolute inset-0 h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.02]"
+        />
+
+        <div
+          class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/30 to-transparent p-6 pt-24"
+        >
+          <p class="text-lg font-semibold text-white">Thomas Brelot</p>
+          <p class="mt-1 text-sm text-white/70">
+            Développeur web freelance · Manche
+          </p>
+        </div>
+      </div>
+
+      <!-- Texte -->
+      <div
+        class="flex flex-col justify-center rounded-4xl border border-black/5 bg-white p-7 md:p-9 lg:p-10"
+      >
+        <span
+          class="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-secondary"
+        >
+          Mon parcours
+        </span>
+
+        <h3
+          class="text-2xl font-semibold leading-tight tracking-tight text-gray-950 md:text-3xl"
+        >
+          Une approche concrète du développement web.
+        </h3>
+
+        <p class="mt-5 text-sm leading-7 text-gray-600 md:text-base">
+          {aboutData.intro}
+        </p>
+
+        <div class="my-6 h-px w-full bg-black/10"></div>
+
+        <p class="text-sm leading-7 text-gray-600 md:text-base">
+          {aboutData.description}
+        </p>
+
+        <div class="mt-7">
+          <a
+            href="/about"
+            class="inline-flex items-center gap-2 rounded-full bg-gray-950 px-5 py-3 text-sm font-medium text-white transition hover:bg-secondary"
+          >
+            Découvrir mon parcours
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expertise -->
+    <div
+      class="mt-6 md:mt-12 rounded-4xl bg-gray-950 p-7 text-white md:p-9 lg:p-10"
+    >
+      <div
+        class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"
+      >
+        <div class="max-w-xl">
+          <span
+            class="text-xs font-semibold uppercase tracking-[0.18em] text-secondary"
+          >
+            Mon expertise
+          </span>
+
+          <h3
+            class="mt-3 text-2xl font-semibold leading-tight tracking-tight md:text-3xl"
+          >
+            Des technologies au service du projet.
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-gray-400 md:text-base">
+            Je choisis les technologies en fonction des besoins du projet, avec
+            une approche sur mesure plutôt qu’une solution imposée.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 lg:max-w-xl lg:justify-end">
+          {
+            aboutData.technologies.map((technology) => (
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-gray-300">
+                {technology}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-7 flex items-center gap-2 border-t border-white/10 pt-6">
+        <span
+          class="flex h-5 w-5 items-center justify-center rounded-full bg-secondary/15 text-secondary"
+        >
+          ✓
+        </span>
+        <span class="text-sm text-gray-300">
+          Une approche sur mesure, adaptée à chaque projet.
+        </span>
+      </div>
+    </div>
+
+    <!-- Valeurs -->
+    <div class="mt-6 md:mt-12 grid gap-4 md:grid-cols-3">
+      {
+        values.map((value) => (
+          <div class="rounded-3xl border border-black/5 bg-white p-6">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="mb-4 h-7 w-7 text-secondary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              set:html={value.iconSvg}
+            />
+
+            <h3 class="text-lg font-semibold tracking-tight text-gray-950">
+              {value.title}
+            </h3>
+
+            <p class="mt-3 text-sm leading-6 text-gray-500">
+              {value.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

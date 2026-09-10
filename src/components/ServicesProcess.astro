@@ -1,0 +1,113 @@
+---
+const steps = [
+  {
+    number: "01",
+    title: "Échanger",
+    description:
+      "On commence par discuter de votre activité, de vos objectifs et de vos besoins. L’objectif est de comprendre exactement ce que votre site doit vous apporter.",
+  },
+  {
+    number: "02",
+    title: "Concevoir",
+    description:
+      "Je définis la structure, l’expérience utilisateur et la direction visuelle du projet afin de construire une base claire avant le développement.",
+  },
+  {
+    number: "03",
+    title: "Développer",
+    description:
+      "Je transforme la conception en un site fonctionnel, responsive et performant, tout en intégrant les fonctionnalités nécessaires à votre activité.",
+  },
+  {
+    number: "04",
+    title: "Livrer & accompagner",
+    description:
+      "Après les derniers ajustements et vérifications, votre site est mis en ligne. Je reste disponible pour vous accompagner dans la suite du projet.",
+  },
+];
+---
+
+<section class="relative overflow-hidden border-b border-black/10 bg-gray-50 py-20 md:py-28">
+  <div class="pointer-events-none absolute -right-48 top-1/4 h-120 w-120 rounded-full bg-secondary/10 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-6">
+    <!-- Header -->
+    <div class="mx-auto mb-16 max-w-3xl text-center">
+      <p
+        class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-secondary"
+      >
+        Mon processus
+      </p>
+
+      <h2
+        class="text-3xl font-bold leading-tight tracking-tight text-gray-950 md:text-5xl"
+      >
+        Un projet clair,
+        <span class="text-secondary">étape par étape.</span>
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-gray-500 md:text-lg">
+        Pas de mauvaise surprise. Chaque étape est pensée pour avancer
+        sereinement, avec une vision claire de l’évolution de votre projet.
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="relative">
+      <!-- Ligne desktop -->
+      <div
+        class="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-black/10 lg:block"
+      ></div>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-4 lg:gap-6">
+        {
+          steps.map((step, index) => (
+            <article class="group relative">
+              <!-- Number -->
+              <div class="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-black/10 bg-white text-sm font-semibold text-gray-950 shadow-sm transition-all duration-300 group-hover:border-secondary group-hover:bg-secondary group-hover:text-white group-hover:shadow-lg group-hover:shadow-secondary/20">
+                {step.number}
+              </div>
+
+              <div class="mt-7">
+                <h3 class="text-xl font-semibold tracking-tight text-gray-950 md:text-2xl">
+                  {step.title}
+                </h3>
+
+                <p class="mt-4 text-sm leading-7 text-gray-500 md:text-base">
+                  {step.description}
+                </p>
+              </div>
+
+              {index < steps.length - 1 && (
+                <div class="mt-8 h-px w-full bg-black/10 lg:hidden"></div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Bottom reassurance -->
+    <div
+      class="mt-16 rounded-3xl border border-black/5 bg-white p-7 shadow-sm md:mt-20 md:p-9"
+    >
+      <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p class="text-sm font-semibold text-gray-950">
+            Vous gardez toujours une vision claire du projet.
+          </p>
+
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-gray-500">
+            Je vous tiens informé à chaque étape et vos retours sont intégrés
+            tout au long du développement.
+          </p>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-2 text-sm font-medium text-secondary">
+          <span class="h-2 w-2 rounded-full bg-secondary"></span>
+          Communication directe
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

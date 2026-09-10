@@ -1,51 +1,36 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const PortfolioModule = (function () {
-    function openModal(id) {
-      const modal = document.getElementById(`modal${id}`);
-      if (modal) {
-        modal.style.display = 'block';
-        setTimeout(() => {
-          modal.classList.add('show');
-        }, 10);
-      } else {
-        console.error(`Modal with ID "modal${id}" not found.`);
-      }
+document.addEventListener("DOMContentLoaded", () => {
+  const o = (function () {
+    function o(o) {
+      const e = document.getElementById(`modal${o}`);
+      e
+        ? (e.classList.remove("show"),
+          setTimeout(() => {
+            e.style.display = "none";
+          }, 300))
+        : console.error(`Modal with ID "modal${o}" not found.`);
     }
-
-    function closeModal(id) {
-      const modal = document.getElementById(`modal${id}`);
-      if (modal) {
-        modal.classList.remove('show');
-        setTimeout(() => {
-          modal.style.display = 'none';
-        }, 300);
-      } else {
-        console.error(`Modal with ID "modal${id}" not found.`);
+    return (
+      document.addEventListener("click", (e) => {
+        if (e.target.classList.contains("modal")) {
+          o(e.target.id.replace("modal", ""));
+        }
+      }),
+      {
+        openModal: function (o) {
+          const e = document.getElementById(`modal${o}`);
+          e
+            ? ((e.style.display = "block"),
+              setTimeout(() => {
+                e.classList.add("show");
+              }, 10))
+            : console.error(`Modal with ID "modal${o}" not found.`);
+        },
+        closeModal: o,
       }
-    }
-
-    // Close modal when clicking outside
-    document.addEventListener('click', (e) => {
-      if (e.target.classList.contains('modal')) {
-        const modalId = e.target.id.replace('modal', '');
-        closeModal(modalId);
-      }
-    });
-
-    return {
-      openModal,
-      closeModal,
-    };
+    );
   })();
-
-  // Expose PortfolioModule to global scope for onclick handlers
-  window.PortfolioModule = PortfolioModule;
-
-  // Debugging: Log all portfolio cards to ensure they exist
-  const portfolioCards = document.querySelectorAll('.group');
-  portfolioCards.forEach((card, index) => {
-    if (!card.onclick) {
-      console.warn(`Portfolio card ${index} has no onclick handler.`);
-    }
+  window.PortfolioModule = o;
+  document.querySelectorAll(".group").forEach((o, e) => {
+    o.onclick || console.warn(`Portfolio card ${e} has no onclick handler.`);
   });
 });

@@ -1,0 +1,159 @@
+---
+const servicesHero = {
+  eyebrow: "Mes services",
+  title: "Des solutions web",
+  highlight: "pensées pour votre activité.",
+  description:
+    "De la création d’un site vitrine à la conception d’une solution web sur mesure, je transforme vos besoins en expériences digitales modernes, performantes et adaptées à vos objectifs.",
+};
+---
+
+<section
+  class="relative overflow-hidden border-b border-black/10 bg-white py-20 md:py-28"
+>
+  <!-- Décors -->
+  <div
+    class="pointer-events-none absolute -right-40 -top-40 h-112 w-md rounded-full bg-secondary/10 blur-3xl"
+  >
+  </div>
+
+  <div
+    class="pointer-events-none absolute -bottom-40 -left-40 h-112 w-[24rem] rounded-full bg-purple-200/20 blur-3xl"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-6">
+    <div class="mx-auto max-w-4xl text-center">
+      <!-- Eyebrow -->
+      <p
+        class="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-secondary"
+      >
+        {servicesHero.eyebrow}
+      </p>
+
+      <!-- Titre -->
+      <h1
+        class="text-4xl font-bold leading-[1.05] tracking-tight text-gray-950 sm:text-5xl md:text-6xl lg:text-7xl"
+      >
+        {servicesHero.title}
+        <span class="mt-2 block text-secondary">
+          {servicesHero.highlight}
+        </span>
+      </h1>
+
+      <!-- Description -->
+      <p
+        class="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-gray-500 md:text-lg"
+      >
+        {servicesHero.description}
+      </p>
+
+      <!-- CTA -->
+      <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+        <a
+          href="/#contact"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-purple-500 hover:shadow-lg hover:shadow-secondary/20"
+        >
+          Parlons de votre projet
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="h-4 w-4"
+          >
+            <path d="M5 12h14"></path>
+            <path d="m13 6 6 6-6 6"></path>
+          </svg>
+        </a>
+
+        <a
+          href="/portfolio"
+          class="inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-6 py-3.5 text-sm font-semibold text-gray-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary/30 hover:text-secondary"
+        >
+          Voir mes réalisations
+        </a>
+      </div>
+
+      <!-- Indicateurs -->
+      <div
+        class="mx-auto mt-14 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5"
+      >
+        <div
+          class="flex flex-col items-center gap-3 rounded-2xl border border-black/5 bg-white px-5 py-6 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary/20 hover:shadow-md sm:items-start sm:text-left"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-7 w-7 text-secondary"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M6 13.5V3.75m0 9.75a1.5 1.5 0 010 3m0-3a1.5 1.5 0 000 3m0 3.75V16.5m12-3V3.75m0 9.75a1.5 1.5 0 010 3m0-3a1.5 1.5 0 000 3m0 3.75V16.5m-6-9V3.75m0 3.75a1.5 1.5 0 010 3m0-3a1.5 1.5 0 000 3m0 9.75V10.5"
+            ></path>
+          </svg>
+
+          <div>
+            <p class="text-base font-semibold text-gray-950">Sur mesure</p>
+            <p class="mt-1 text-xs text-gray-500">Chaque projet est unique</p>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col items-center gap-3 rounded-2xl border border-black/5 bg-white px-5 py-6 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary/20 hover:shadow-md sm:items-start sm:text-left"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-7 w-7 text-secondary"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"
+            ></path>
+          </svg>
+
+          <div>
+            <p class="text-base font-semibold text-gray-950">Performance</p>
+            <p class="mt-1 text-xs text-gray-500">Rapide et optimisé</p>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col items-center gap-3 rounded-2xl border border-black/5 bg-white px-5 py-6 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary/20 hover:shadow-md sm:items-start sm:text-left"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-7 w-7 text-secondary"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M4.5 12.75l6 6 9-13.5"></path>
+          </svg>
+
+          <div>
+            <p class="text-base font-semibold text-gray-950">Accompagnement</p>
+            <p class="mt-1 text-xs text-gray-500">
+              Du projet à la mise en ligne
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

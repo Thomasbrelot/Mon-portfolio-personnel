@@ -1,0 +1,445 @@
+---
+export interface ContactSectionProps {
+  title?: string;
+  description?: string;
+}
+
+const contactData = {
+  eyebrow: "Contact",
+  title: "Parlons de",
+  highlight: "votre projet",
+  description:
+    "Une idée, un projet ou simplement une question ? Échangeons ensemble et voyons comment donner vie à votre projet web.",
+};
+
+const subjects = [
+  "Site vitrine",
+  "Site e-commerce",
+  "Application web",
+  "Refonte de site",
+  "Maintenance / SEO",
+  "Autre",
+];
+
+const contactDetails = [
+  {
+    title: "Téléphone",
+    content: "+33 7 81 88 30 65",
+    href: "tel:+33781883065",
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M2.25 6.75c0-1.243 1.007-2.25 2.25-2.25h2.4c.978 0 1.84.632 2.139 1.563l.67 2.08a2.25 2.25 0 01-.518 2.236l-1.07 1.07a12.04 12.04 0 005.68 5.68l1.07-1.07a2.25 2.25 0 012.236-.518l2.08.67A2.25 2.25 0 0120.25 18.4v2.4c0 1.243-1.007 2.25-2.25 2.25h-.75C9.37 23.05 2.25 15.93 2.25 7.75v-1z"/>`,
+  },
+  {
+    title: "Email",
+    content: "brelotthomas@gmail.com",
+    href: "mailto:brelotthomas@gmail.com",
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 6.75A2.25 2.25 0 015.25 4.5h13.5A2.25 2.25 0 0121 6.75v10.5a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 17.25V6.75z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3.5 6l7.17 5.115a2.25 2.25 0 002.66 0L20.5 6"/>`,
+  },
+];
+
+const process = [
+  {
+    number: "01",
+    title: "Vous me contactez",
+    description:
+      "Expliquez-moi simplement votre projet, votre activité ou votre besoin.",
+  },
+  {
+    number: "02",
+    title: "On échange",
+    description:
+      "Nous faisons le point ensemble afin de définir la solution la plus adaptée.",
+  },
+  {
+    number: "03",
+    title: "Votre projet prend forme",
+    description:
+      "Je vous accompagne ensuite dans la réalisation de votre projet web.",
+  },
+];
+---
+
+<section
+  id="contact"
+  class="relative overflow-hidden border-b border-black/10 bg-gray-200 py-24 md:py-32"
+>
+  <!-- Décors -->
+  <div
+    class="pointer-events-none absolute -left-40 top-32 h-96 w-96 rounded-full bg-secondary/10 blur-3xl"
+  >
+  </div>
+
+  <div
+    class="pointer-events-none absolute -right-32 bottom-0 h-112 w-md rounded-full bg-secondary/10 blur-3xl"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-6">
+    <!-- Header -->
+    <div class="mb-14 mx-auto max-w-2xl md:mx-0">
+      <div class="mb-5 flex justify-start">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-2"
+        >
+          <span class="h-2 w-2 rounded-full bg-secondary"></span>
+          <span
+            class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500"
+          >
+            {contactData.eyebrow}
+          </span>
+        </div>
+      </div>
+
+      <h2
+        class="text-center text-3xl font-semibold leading-tight tracking-tight text-gray-950 md:text-left md:text-4xl lg:text-5xl"
+      >
+        {contactData.title}
+        <span class="font-normal italic text-secondary">
+          {contactData.highlight}
+        </span>
+      </h2>
+
+      <p
+        class="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-gray-600 md:mx-0 md:text-left md:text-lg"
+      >
+        {contactData.description}
+      </p>
+    </div>
+
+    <!-- Main -->
+    <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+      <!-- Colonne gauche -->
+      <div class="flex flex-col gap-6">
+        <!-- Intro -->
+        <div
+          class="relative overflow-hidden rounded-4xl border border-black/5 bg-white p-7 shadow-sm md:p-8"
+        >
+          <div
+            class="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-secondary/5 blur-3xl"
+          >
+          </div>
+
+          <div class="relative">
+            <p
+              class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-secondary"
+            >
+              Un projet en tête ?
+            </p>
+
+            <h2
+              class="max-w-md text-2xl font-semibold tracking-tight text-gray-950 md:text-3xl"
+            >
+              Commençons par en parler.
+            </h2>
+
+            <p class="mt-4 max-w-lg text-sm leading-relaxed text-gray-500">
+              Pas besoin d'avoir un cahier des charges complet. Présentez-moi
+              simplement votre idée, votre activité et ce que vous souhaitez
+              améliorer. Nous verrons ensemble ce qui est possible.
+            </p>
+          </div>
+        </div>
+
+        <!-- Coordonnées -->
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          {
+            contactDetails.map((detail) => (
+              <a
+                href={detail.href}
+                class="group flex items-center gap-4 rounded-2xl border border-black/5 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-secondary/20 hover:shadow-lg hover:shadow-black/5"
+              >
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary/10 text-secondary transition-colors duration-300 group-hover:bg-secondary group-hover:text-white">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <Fragment set:html={detail.icon} />
+                  </svg>
+                </div>
+
+                <div class="min-w-0">
+                  <p class="text-xs uppercase tracking-wider text-gray-400">
+                    {detail.title}
+                  </p>
+
+                  <p class="mt-1 truncate text-sm font-medium text-gray-900 transition-colors group-hover:text-secondary">
+                    {detail.content}
+                  </p>
+                </div>
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="ml-auto h-4 w-4 shrink-0 text-gray-300 transition-all duration-300 group-hover:translate-x-1 group-hover:text-secondary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.7"
+                    d="M13.5 6l6 6m0 0l-6 6m6-6H4.5"
+                  />
+                </svg>
+              </a>
+            ))
+          }
+        </div>
+
+        <!-- Calendly -->
+        <div
+          class="rounded-3xl border border-black/5 bg-gray-950 p-7 text-white shadow-sm md:p-8"
+        >
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <p
+                class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-secondary"
+              >
+                Échange gratuit
+              </p>
+
+              <h2 class="text-xl font-semibold md:text-2xl">
+                Vous préférez en parler directement ?
+              </h2>
+            </div>
+
+            <div
+              class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-secondary sm:flex"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.6"
+                  d="M6.75 3.75h10.5A2.25 2.25 0 0119.5 6v12a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 18V6a2.25 2.25 0 012.25-2.25z"
+                ></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.6"
+                  d="M8.25 8.25h7.5M8.25 12h7.5M8.25 15.75h4.5"></path>
+              </svg>
+            </div>
+          </div>
+
+          <p class="text-sm leading-relaxed text-gray-400">
+            Réservez directement un créneau de 30 minutes pour discuter de votre
+            projet, de vos besoins et des solutions possibles.
+          </p>
+
+          <a
+            href="https://calendly.com/brelotthomas/reunion-client"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-purple-400 hover:shadow-lg hover:shadow-secondary/20"
+          >
+            Planifier un appel gratuit
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                d="M13.5 6l6 6m0 0l-6 6m6-6H4.5"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <div
+        class="rounded-3xl border border-black/5 bg-white p-7 shadow-sm md:p-9"
+      >
+        <div class="mb-8">
+          <p
+            class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-secondary"
+          >
+            Votre projet
+          </p>
+
+          <h2
+            class="text-2xl font-semibold tracking-tight text-gray-950 md:text-3xl"
+          >
+            Décrivez-moi votre projet.
+          </h2>
+
+          <p class="mt-3 max-w-xl text-sm leading-relaxed text-gray-500">
+            Quelques informations suffisent pour que je puisse comprendre votre
+            besoin et revenir vers vous avec une première réponse.
+          </p>
+        </div>
+
+        <form
+          action="https://formspree.io/f/mjgapaol"
+          method="POST"
+          class="flex flex-col gap-5"
+        >
+          <!-- Nom + Email -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                for="name"
+                class="mb-2 block text-sm font-medium text-gray-700"
+              >
+                Nom & Prénom
+              </label>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="Thomas Dupont"
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-secondary focus:bg-white focus:ring-4 focus:ring-secondary/10"
+              />
+            </div>
+
+            <div>
+              <label
+                for="email"
+                class="mb-2 block text-sm font-medium text-gray-700"
+              >
+                Email
+              </label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="thomas@exemple.fr"
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-secondary focus:bg-white focus:ring-4 focus:ring-secondary/10"
+              />
+            </div>
+          </div>
+
+          <!-- Type -->
+          <div>
+            <label
+              for="subject"
+              class="mb-2 block text-sm font-medium text-gray-700"
+            >
+              Type de projet
+            </label>
+
+            <select
+              id="subject"
+              name="subject"
+              required
+              class="w-full cursor-pointer rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-gray-700 outline-none transition-all focus:border-secondary focus:bg-white focus:ring-4 focus:ring-secondary/10"
+            >
+              <option value="" disabled selected>
+                Sélectionnez un type de projet
+              </option>
+
+              {
+                subjects.map((subject) => (
+                  <option value={subject}>{subject}</option>
+                ))
+              }
+            </select>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label
+              for="message"
+              class="mb-2 block text-sm font-medium text-gray-700"
+            >
+              Message
+            </label>
+
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows="7"
+              placeholder="Décrivez votre projet en quelques lignes..."
+              class="w-full resize-none rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-secondary focus:bg-white focus:ring-4 focus:ring-secondary/10"
+            ></textarea>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="group flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-8 py-4 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-purple-400 hover:shadow-lg hover:shadow-secondary/20"
+          >
+            Envoyer mon message
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.7"
+                d="M13.5 6l6 6m0 0l-6 6m6-6H4.5"></path>
+            </svg>
+          </button>
+
+          <p class="text-center text-xs leading-relaxed text-gray-400">
+            En envoyant ce formulaire, vous acceptez d'être recontacté
+            concernant votre demande.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Process -->
+    <div class="mt-20 border-t border-black/10 pt-16 md:mt-24">
+      <div class="mb-10 text-center">
+        <p
+          class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-secondary"
+        >
+          Et après ?
+        </p>
+
+        <h2
+          class="text-2xl font-semibold tracking-tight text-gray-950 md:text-3xl"
+        >
+          Simple, direct et sans engagement.
+        </h2>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        {
+          process.map((step) => (
+            <div class="group rounded-3xl border border-black/5 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5">
+              <div class="mb-6 flex items-center justify-between">
+                <span class="text-sm font-semibold text-secondary">
+                  {step.number}
+                </span>
+
+                <div class="h-px flex-1 bg-gray-100 ml-4" />
+              </div>
+
+              <h3 class="text-lg font-semibold text-gray-950">{step.title}</h3>
+
+              <p class="mt-2 text-sm leading-relaxed text-gray-500">
+                {step.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,17 +1,101 @@
 ---
 import Layout from "@src/layouts/Layout.astro";
+import ServiceHero from "@components/ServicesHero.astro";
+import ServiceGrid from "@components/ServicesGrid.astro";
+import ServiceBenefits from "@components/ServicesBenefits.astro";
+import ServicesProcess from "@components/ServicesProcess.astro";
 
-// Import
-import ServicesSection from "@components/ServicesSection.astro";
-import ProcessSection from "@components/ProcessSection.astro";
-import HeadingPage from "@src/components/HeadingPage.astro";
+// import ServicesSection from "@components/ServicesSection.astro";
+// import ProcessSection from "@components/ProcessSection.astro";
+
+const services = [
+  {
+    number: "01",
+    title: "Site vitrine",
+    description:
+      "Une présence en ligne professionnelle pour présenter votre activité, inspirer confiance et permettre à vos futurs clients de vous trouver facilement.",
+    features: [
+      "Design personnalisé",
+      "Responsive mobile, tablette et desktop",
+      "Formulaire de contact",
+      "SEO de base",
+      "Optimisation des performances",
+    ],
+  },
+  {
+    number: "02",
+    title: "Site e-commerce",
+    description:
+      "Une boutique en ligne pensée pour présenter vos produits clairement et offrir à vos clients une expérience d’achat simple et efficace.",
+    features: [
+      "Catalogue produits",
+      "Gestion des variantes",
+      "Paiement en ligne",
+      "Gestion des commandes",
+      "Responsive et optimisé",
+    ],
+  },
+  {
+    number: "03",
+    title: "Application web",
+    description:
+      "Des applications web sur mesure pour répondre à des besoins métier spécifiques et automatiser certaines tâches de votre activité.",
+    features: [
+      "Fonctionnalités sur mesure",
+      "Interface adaptée à vos utilisateurs",
+      "Base de données",
+      "API et intégrations",
+      "Architecture évolutive",
+    ],
+  },
+  {
+    number: "04",
+    title: "Refonte de site",
+    description:
+      "Un site existant qui ne correspond plus à votre activité ? Je modernise son design, sa structure et ses performances.",
+    features: [
+      "Nouvelle identité visuelle",
+      "UX et navigation améliorées",
+      "Responsive moderne",
+      "Optimisation des performances",
+      "SEO technique",
+    ],
+  },
+  {
+    number: "05",
+    title: "SEO & performance",
+    description:
+      "Améliorer la visibilité de votre site et offrir une expérience rapide et agréable à vos visiteurs.",
+    features: [
+      "Optimisation technique",
+      "Structure SEO",
+      "Performance et temps de chargement",
+      "Responsive",
+      "Bonnes pratiques web",
+    ],
+  },
+  {
+    number: "06",
+    title: "Maintenance",
+    description:
+      "Un accompagnement après la mise en ligne pour garder votre site fiable, à jour et adapté à l’évolution de votre activité.",
+    features: [
+      "Corrections et ajustements",
+      "Évolutions du site",
+      "Mises à jour",
+      "Optimisation continue",
+      "Support selon les besoins",
+    ],
+  },
+];
 ---
 
 <Layout title="Services - Thomas brelot">
-  <HeadingPage
-    title="Thomas Services"
-    description="Découvrez les services de développement web qui permettent aux entreprises de se développer et aux marques de renforcer leur présence en ligne."
-  />
-  <ServicesSection />
-  <ProcessSection />
+  <ServiceHero />
+  <ServiceGrid services={services} />
+  <ServiceBenefits />
+  <ServicesProcess />
+
+  <!-- <ServicesSection />
+  <ProcessSection /> -->
 </Layout>

@@ -1,17 +1,12 @@
 ---
 import Layout from "@src/layouts/Layout.astro";
-
-// Import
+import PricingHero from "@components/PricingHero.astro";
+import PriciingFAQ from "@components/PricingFAQ.astro";
 import PricingSection from "@components/PricingSection.astro";
-import FaqSection from "@components/FaqSection.astro";
-import HeadingPage from "@src/components/HeadingPage.astro";
 ---
 
-<Layout title="Pricing - Thomas brelot">
-  <HeadingPage
-    title="Formules tarifaires"
-    description="Choisissez le forfait qui correspond à vos objectifs. Chaque solution web est pensée pour booster votre visibilité, attirer vos clients et transformer votre présence en ligne en véritable atout."
-  />
+<Layout title="Tarifs site web - Thomas brelot">
+  <PricingHero />
   <PricingSection />
-  <FaqSection />
+  <PriciingFAQ />
 </Layout>

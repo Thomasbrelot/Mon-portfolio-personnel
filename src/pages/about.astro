@@ -1,6 +1,7 @@
 ---
 import Layout from "@src/layouts/Layout.astro";
-import HeadingPage from "@components/HeadingPage.astro";
+import AboutHero from "@components/AboutHero.astro";
+import AboutStory from "@components/AboutStory.astro";
 import AboutMe from "@components/AboutMe.astro";
 import OurValues from "@components/OurValues.astro";
 import CTA from "@components/CTA.astro";
@@ -8,20 +9,59 @@ import CTA from "@components/CTA.astro";
 // Data AboutMe
 const aboutMeData = {
   name: "Thomas Brelot",
-  job: "Développeur Web Freelance",
+  job: "De l'atelier au code !",
   availability: true,
-  description: `Curieux, rigoureux et orienté solutions, je prends plaisir à relever des défis techniques et à collaborer avec d’autres développeurs pour transformer une idée en produit concret. Je maîtrise notamment JavaScript, Vue.js, Node.js et Express/Koa et plein d'autres, tout en continuant à explorer d’autres technologies afin de rester à jour dans un domaine en constante évolution.
-  Je crois profondément en l’importance du travail en équipe, de la communication claire et de l’organisation, des qualités que j’ai cultivées dans mes expériences passées et que je mets aujourd’hui au service du développement web.
-  Mon objectif : intégrer une équipe passionnée afin de contribuer à des projets innovants, relever de nouveaux défis et continuer à développer mes compétences jour après jour.`,
-  tools: [
-    { name: "HTML, CSS, JavaScript", proficiency: 90 },
-    { name: "VueJs, Svelte/Sveltekit, astro, React", proficiency: 75 },
-    { name: "Tailwind, boostrap, quasar", proficiency: 80 },
-    { name: "NodeJs, ExpressJs, KoaJs", proficiency: 75 },
-    { name: "MongoDB, postgreSQL", proficiency: 70 },
-    { name: "Git / GitHub", proficiency: 80 },
-    { name: "Postman", proficiency: 50 },
-    { name: "Figma", proficiency: 70 },
+  description: `
+  <p class="text-base leading-relaxed font-light">
+    Avant de coder, je réparais des moteurs. Mécanicien automobile pendant plusieurs années, j'ai appris une chose essentielle :
+    <strong class="font-medium text-black">un bon travail, ça se voit.</strong>
+    Pas besoin de grands discours — le résultat parle.
+  </p>
+  <blockquote class="border-l-2 border-gray-300 pl-4">
+    <p class="italic text-lg leading-relaxed">
+      Quand j'ai découvert le développement web, j'ai retrouvé exactement ça : la satisfaction de construire quelque chose qui fonctionne vraiment, de résoudre un problème concret, de voir le résultat entre ses mains.
+    </p>
+  </blockquote>
+  <p class="text-base leading-relaxed font-light">
+    J'ai tout appris par moi-même — projets personnels, formations, nuits à débugger — parce que
+    <strong class="font-medium text-black">la passion, ça ne s'explique pas, ça se prouve.</strong>
+  </p>
+  <p class="text-base leading-relaxed font-light pt-4 border-t border-black/10">
+    Aujourd'hui, je crée des sites web pour des
+    <strong class="font-medium text-black">indépendants, artisans et petites entreprises</strong>
+    qui veulent être vus, crédibles et trouver des clients en ligne.<br/><br/>
+    Je sais ce que c'est de travailler dur pour se faire une place. C'est pour ça que je prends votre projet aussi sérieusement que le mien.
+  </p>
+`,
+  categories: [
+    {
+      label: "Frontend",
+      items: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Vue.js",
+        "Svelte",
+        "Astro",
+        "React",
+      ],
+    },
+    {
+      label: "UI & Styling",
+      items: ["Tailwind CSS", "Bootstrap", "Quasar"],
+    },
+    {
+      label: "Backend",
+      items: ["Node.js", "Express", "Koa.js"],
+    },
+    {
+      label: "Bases de données",
+      items: ["MongoDB", "PostgreSQL", "SQL", "Sequelize"],
+    },
+    {
+      label: "Outils",
+      items: ["Git", "GitHub", "Postman", "Figma", "Canva"],
+    },
   ],
   profileImage: "/img/PhotodeMoi.webp",
   screenImage: "/img/swiftuiAbout.webp",
@@ -30,49 +70,39 @@ const aboutMeData = {
 // Data OurValues
 const valuesData = [
   {
-    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>`,
-    title: "Créativité",
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>`,
+    title: "Du concret",
     description:
-      "Je repousse les limites pour créer des sites web innovants qui se démarquent et inspirent les utilisateurs.",
+      "Je privilégie les solutions utiles et efficaces. Chaque choix technique doit avoir une vraie raison d’être et servir les objectifs du projet.",
   },
   {
-    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>`,
-    title: "Collaboration",
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/>`,
+    title: "À l’écoute",
     description:
-      "Je travaille main dans la main avec mes clients pour donner vie à leurs projets web et transformer leurs idées en sites fonctionnels et sur-mesure.",
+      "Un bon site commence par une bonne compréhension du besoin. Je prends le temps d’échanger pour construire une solution qui correspond réellement à votre activité.",
   },
   {
-    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>`,
-    title: "Excellence",
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>`,
+    title: "Le souci du détail",
     description:
-      "Je vise la perfection dans chaque ligne de code et chaque interface, livrant des sites web de haute qualité à chaque projet.",
+      "Design, responsive, performances, SEO ou qualité du code : je porte la même attention aux détails qu’à l’ensemble du projet.",
   },
 ];
 ---
 
-<Layout title={`${aboutMeData.name} - À mon propos`}>
-  <HeadingPage
-    title={aboutMeData.name}
-    description="Développer des sites web performants et innovants, grâce à un développement moderne et des technologies de pointe."
-  />
-  <AboutMe
-    name={aboutMeData.name}
-    job={aboutMeData.job}
-    availability={aboutMeData.availability}
-    description={aboutMeData.description}
-    tools={aboutMeData.tools}
-    profileImage={aboutMeData.profileImage}
-    screenImage={aboutMeData.screenImage}
-  />
+<Layout title={`À mon propos - ${aboutMeData.name} `}>
+  <AboutHero />
+  <AboutStory />
+  <AboutMe categories={aboutMeData.categories} />
   <OurValues
-    title="Mes valeurs"
-    description="Les principes qui guident chaque site que je développes, garantissant des expériences web exceptionnelles pour mes clients."
+    title="Une façon de travailler simple et exigeante."
+    description="Construire un bon site ne se résume pas à écrire du code. C’est comprendre un besoin, faire les bons choix et livrer une solution dont on peut être fier."
     values={valuesData}
   />
   <CTA
     title="Prêt à travailler ensemble ?"
     description="Collaborons pour donner vie à votre projet web. Contactez moi dès aujourd’hui pour démarrer votre prochain site !"
-    ctaText="Entrons en contact"
-    ctaLink="/contact"
+    ctaText="Planifions un rendez-vous gratuit !"
+    ctaLink="https://calendly.com/brelotthomas/reunion-client"
   />
 </Layout>

@@ -1,17 +1,95 @@
 ---
 import Layout from "@src/layouts/Layout.astro";
+import PortfolioHero from "@components/PortfolioHero.astro";
+import PortfolioGrid from "@components/PortfolioGrid.astro";
+import PortfolioTestimonials from "@components/PortfolioTestimonials.astro";
+import PortfolioCTA from "@components/PortfolioCTA.astro";
 
-// Import
-import PortfolioSection from "@components/PortfolioSection.astro";
-import ReviewsSection from "@components/ReviewsSection.astro";
-import HeadingPage from "@src/components/HeadingPage.astro";
+// import PortfolioSection from "@components/PortfolioSection.astro";
+// import ReviewsSection from "@components/ReviewsSection.astro";
+
+const projects = [
+  {
+    title: "Volailles Koerckel",
+    category: "Client",
+    type: "Site vitrine",
+    description:
+      "Refonte complète du site avec une identité moderne, une présentation claire des produits et des contenus dédiés aux recettes et conseils de cuisson.",
+    image: "/img/koerckel.webp",
+    href: "https://koerckel.com",
+    featured: true,
+  },
+  {
+    title: "Le-Gallus",
+    category: "Client",
+    type: "Site vitrine",
+    description:
+      "Site vitrine pour la location de gîtes avec calendrier des disponibilités et expérience multilingue.",
+    image: "/img/leGallus.webp",
+    href: "https://le-gallus.fr",
+  },
+  {
+    title: "Trésor d'Aluna",
+    category: "Client",
+    type: "E-commerce",
+    description:
+      "Boutique en ligne sur mesure dédiée à la vente de bijoux, avec catalogue dynamique, variantes, panier et paiement en ligne.",
+    image: "/img/tresordaluna.png",
+    href: "https://tresordaluna.fr",
+  },
+  {
+    title: "Mon portfolio personnel",
+    category: "Personnel",
+    type: "Site vitrine",
+    description:
+      "Mon portfolio personnel conçu pour présenter mon travail, mes réalisations et mon approche du développement web.",
+    image: "/img/monPortfolio.webp",
+    href: "/",
+  },
+  {
+    title: "TalesCraft",
+    category: "Collaboration",
+    type: "Full stack",
+    description:
+      "Projet collaboratif de jeu de table en ligne avec une architecture frontend et backend pensée pour évoluer.",
+    image: "/img/Talescraft.webp",
+  },
+
+  {
+    title: "Kanap E-commerce",
+    category: "École",
+    type: "E-commerce",
+    description:
+      "Application e-commerce avec catalogue, panier dynamique et simulation du parcours de commande.",
+    image: "/img/Kanap.webp",
+  },
+
+  {
+    title: "O'Tchatoto",
+    category: "École",
+    type: "Application web",
+    description:
+      "Application de messagerie en temps réel intégrant des modèles LLM Mistral.",
+    image: "/img/llmProjet.webp",
+  },
+
+  {
+    title: "Heros League",
+    category: "École",
+    type: "Site vitrine",
+    description:
+      "Site mobile-first développé autour d'un univers original et d'une expérience responsive.",
+    image: "/img/heros-league.webp",
+  },
+];
 ---
 
 <Layout title="Portfolio - Thomas Brelot">
-  <HeadingPage
-    title="Mes projets récents"
-    description="Une sélection de projets web développés avec rigueur, performance et sens du détail."
-  />
-  <PortfolioSection />
-  <ReviewsSection />
+  <PortfolioHero />
+  <PortfolioGrid projects={projects} />
+  <PortfolioTestimonials />
+  <PortfolioCTA />
+
+  <!-- <PortfolioSection />
+  <ReviewsSection /> -->
 </Layout>
